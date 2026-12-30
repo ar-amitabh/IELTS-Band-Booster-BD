@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Calculator, CalendarDays, ClipboardCheck, LineChart, ListChecks, Download, Trash2, Languages, CheckSquare, Bug, Monitor } from 'lucide-react';
+import { flushSync } from 'react-dom';
+import { Calculator, CalendarDays, ClipboardCheck, LineChart, ListChecks, Download, Printer, Trash2, Languages, CheckSquare, Bug, Monitor } from 'lucide-react';
 import type { StudentProfile } from '../types/ielts';
 import {
   COMPUTER_TEST_TIPS,
@@ -377,7 +378,19 @@ function StudyPlanner({ profile, onOpenTool }: { profile: StudentProfile | null;
       }),
     [startDate, testDate, current, target, minutes, longDayOption, longMinutes, restDay, speakingTime, writtenTime, useWeakSpots, weakSpots],
   );
-  const visibleDays = showAll ? plan.days : plan.days.slice(0, 21);
+  // Include every day for the print preview, including when opened with Ctrl+P.
+  const [printing, setPrinting] = useState(false);
+  useEffect(() => {
+    const beforePrint = () => flushSync(() => setPrinting(true));
+    const afterPrint = () => setPrinting(false);
+    window.addEventListener('beforeprint', beforePrint);
+    window.addEventListener('afterprint', afterPrint);
+    return () => {
+      window.removeEventListener('beforeprint', beforePrint);
+      window.removeEventListener('afterprint', afterPrint);
+    };
+  }, []);
+  const visibleDays = showAll || printing ? plan.days : plan.days.slice(0, 21);
   const drillById = useMemo(() => new Map(DRILLS.map((d) => [d.id, d])), []);
   const phaseRanges = (['Build', 'Push', 'Sharpen'] as const)
     .map((phase) => {
@@ -519,9 +532,16 @@ function StudyPlanner({ profile, onOpenTool }: { profile: StudentProfile | null;
             >
               Every day (.ics)
             </button>
+            <button
+              type="button"
+              className="inline-flex items-center gap-1.5 px-4 py-2 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold rounded-lg cursor-pointer"
+              onClick={() => window.print()}
+            >
+              <Printer className="w-3.5 h-3.5" aria-hidden="true" /> Print
+            </button>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="study-plan-days overflow-x-auto">
             <table className="w-full text-xs border-collapse min-w-[560px]">
               <thead>
                 <tr className="text-left text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">

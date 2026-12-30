@@ -97,3 +97,33 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+@media print {
+  /* Hide siblings along the path to the day list, only while a plan is open. */
+  body:has(.study-plan-days) > :not(:has(.study-plan-days)),
+  #root :has(.study-plan-days) > :not(:has(.study-plan-days), .study-plan-days),
+  .study-plan-days button {
+    display: none;
+  }
+
+  #root :has(.study-plan-days),
+  .study-plan-days {
+    display: block;
+    min-height: auto;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  #root :has(.study-plan-days),
+  .study-plan-days * {
+    color: black;
+    background: white;
+    border-color: #aaa;
+  }
+
+  .study-plan-days table { min-width: 0; }
+  .study-plan-days tr { break-inside: avoid; }
+}
