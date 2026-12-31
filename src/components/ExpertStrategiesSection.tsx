@@ -22,7 +22,7 @@ export const ExpertStrategiesSection: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
         <div>
-          <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium mb-1">
+          <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500 dark:text-slate-400 font-medium mb-1">
             <span>Examiner Playbook</span>
             <span aria-hidden="true">·</span>
             <span>Tactics based on official advice</span>

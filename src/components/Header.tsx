@@ -62,16 +62,17 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       <header className="relative z-40 bg-white dark:bg-slate-950 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Zone 1: Brand wordmark with dynamic emblem */}
           <button
             onClick={() => setActiveTab('today')}
+            aria-label="IELTS Band Booster, open Today's Mission"
             className="flex items-center gap-2.5 text-left group cursor-pointer shrink-0"
           >
             <div className="w-8 h-8 rounded-lg bg-teal-700 dark:bg-teal-600 flex items-center justify-center text-white">
               <Target className="w-4 h-4" />
             </div>
-            <div className="text-xl font-bold tracking-tight whitespace-nowrap text-slate-900 dark:text-white transition-colors">
+            <div className="wordmark text-xl font-bold tracking-tight whitespace-nowrap text-slate-900 dark:text-white transition-colors">
               <span className="hidden sm:inline text-teal-700 dark:text-teal-400">IELTS </span>
               <span>Band Booster</span>
             </div>

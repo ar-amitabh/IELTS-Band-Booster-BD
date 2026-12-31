@@ -6,7 +6,7 @@ export const AiAnalysisGuide: React.FC = () => {
       {/* Overview Card */}
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xs">
         <div className="pb-6 border-b border-slate-100 dark:border-slate-800">
-          <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 font-medium mb-1">
+          <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-600 dark:text-slate-400 font-medium mb-1">
             <span>Pedagogical & Technical Analysis</span>
             <span aria-hidden="true">·</span>
             <span>Comparative Assessment</span>

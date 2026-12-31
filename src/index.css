@@ -130,6 +130,18 @@
   font-size: 125%;
 }
 
+/* Narrow phones have room for the logo or the buttons, not both. The logo keeps its spoken name. */
+@media (max-width: 430px) {
+  .wordmark {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
+  :is([data-text-size="large"], [data-text-size="larger"]) .wordmark {
+    display: none;
+  }
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;

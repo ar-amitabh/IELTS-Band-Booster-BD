@@ -137,7 +137,7 @@ export const WeaknessFirstTriageCard: React.FC<WeaknessFirstTriageCardProps> = (
         <div className="shrink-0 flex items-center gap-2">
           <button
             onClick={handleApplyTriage}
-            className="px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg shadow-xs transition-transform cursor-pointer flex items-center gap-2"
+            className="px-4 py-2.5 bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold rounded-lg shadow-xs transition-transform cursor-pointer flex items-center gap-2"
           >
             <Zap className="w-4 h-4 fill-white" />
             <span>Apply Triage to Today's Tasks</span>

@@ -104,7 +104,7 @@ export const WritingEvaluator: React.FC<WritingEvaluatorProps> = ({ profile }) =
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 font-medium mb-1">
+            <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-600 dark:text-slate-400 font-medium mb-1">
               <span>The 4 public marking criteria</span>
               <span aria-hidden="true">·</span>
               <span>Target Band {profile.targetBands.writing.toFixed(1)}</span>
@@ -175,7 +175,7 @@ export const WritingEvaluator: React.FC<WritingEvaluatorProps> = ({ profile }) =
           {!isCustomPrompt && selectedPrompt.modelOutline && (
             <div className="p-3.5 bg-amber-50 dark:bg-slate-800 rounded-xl border border-amber-200 dark:border-amber-800/70 text-xs text-amber-950 dark:text-amber-100 shadow-2xs">
               <span className="font-bold text-amber-950 dark:text-amber-300">Recommended 4-Paragraph Outline:</span>
-              <ul className="mt-1 space-y-1 list-disc list-inside text-slate-800 dark:text-slate-200">
+              <ul className="mt-1 space-y-1 list-disc pl-5 text-slate-800 dark:text-slate-200">
                 {selectedPrompt.modelOutline.map((step, idx) => (
                   <li key={idx}>{step}</li>
                 ))}
@@ -341,7 +341,7 @@ export const WritingEvaluator: React.FC<WritingEvaluatorProps> = ({ profile }) =
               {evaluation.criteria.lexicalResource.improvedCollocations && (
                 <div className="text-slate-900 dark:text-slate-100 bg-emerald-50 dark:bg-slate-850 p-3 rounded-lg border border-emerald-200 dark:border-emerald-700">
                   <strong className="block mb-1 text-emerald-900 dark:text-emerald-300">Band 7+ Vocabulary Upgrades:</strong>
-                  <ul className="list-disc list-inside space-y-0.5">
+                  <ul className="list-disc pl-5 space-y-0.5">
                     {evaluation.criteria.lexicalResource.improvedCollocations.map((c, i) => (
                       <li key={i}>{c}</li>
                     ))}
@@ -373,7 +373,7 @@ export const WritingEvaluator: React.FC<WritingEvaluatorProps> = ({ profile }) =
           {evaluation.priorityNextSteps && (
             <div className="p-5 rounded-xl bg-teal-50 dark:bg-teal-950 border border-teal-200 dark:border-teal-800 text-slate-800 dark:text-slate-100 text-xs">
               <div className="font-bold text-slate-900 dark:text-white mb-2 text-sm">Priority Action Steps to Reach Your Target Band:</div>
-              <ul className="space-y-1.5 list-disc list-inside text-slate-700 dark:text-slate-200">
+              <ul className="space-y-1.5 list-disc pl-5 text-slate-700 dark:text-slate-200">
                 {evaluation.priorityNextSteps.map((step, idx) => (
                   <li key={idx} className="leading-relaxed">{step}</li>
                 ))}

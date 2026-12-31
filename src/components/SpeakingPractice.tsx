@@ -78,7 +78,7 @@ export const SpeakingPractice: React.FC<SpeakingPracticeProps> = ({ profile }) =
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 font-medium mb-1">
+            <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-600 dark:text-slate-400 font-medium mb-1">
               <span>Fluency, Pronunciation & Coherence</span>
               <span aria-hidden="true">·</span>
               <span>Target Band {profile.targetBands.speaking.toFixed(1)}</span>
@@ -133,7 +133,7 @@ export const SpeakingPractice: React.FC<SpeakingPracticeProps> = ({ profile }) =
 
             <div className="p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-750 text-xs space-y-2">
               <div className="font-bold text-slate-900 dark:text-white text-sm">You should say:</div>
-              <ul className="list-disc list-inside space-y-1.5 text-slate-800 dark:text-slate-200 font-normal">
+              <ul className="list-disc pl-5 space-y-1.5 text-slate-800 dark:text-slate-200 font-normal">
                 {selectedCard.bullets.map((b, idx) => (
                   <li key={idx} className="leading-relaxed">{b}</li>
                 ))}
@@ -206,7 +206,7 @@ export const SpeakingPractice: React.FC<SpeakingPracticeProps> = ({ profile }) =
               <span className="font-bold text-slate-900 dark:text-white text-sm block">
                 Part 3 Abstract Discussion Questions (Examiner Follow-Up):
               </span>
-              <ul className="list-disc list-inside space-y-1.5 text-slate-700 dark:text-slate-300">
+              <ul className="list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-300">
                 {selectedCard.followUpQuestions.map((q, idx) => (
                   <li key={idx} className="leading-relaxed">{q}</li>
                 ))}

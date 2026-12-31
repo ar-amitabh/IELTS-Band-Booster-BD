@@ -46,7 +46,7 @@ export const ReadingComfort: React.FC = () => {
   }, [open]);
 
   return (
-    <div ref={box} className="relative">
+    <div ref={box} className="sm:relative">
       <button
         ref={button}
         onClick={() => setOpen((value) => !value)}
@@ -59,7 +59,7 @@ export const ReadingComfort: React.FC = () => {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] z-50 p-4 space-y-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-lg animate-in">
+        <div className="absolute right-4 sm:right-0 top-full sm:mt-2 w-72 max-w-[calc(100%-2rem)] sm:max-w-none z-50 p-4 space-y-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-lg animate-in">
           <fieldset>
             <legend className="mb-2 text-xs font-semibold text-slate-900 dark:text-white">Page colour</legend>
             <div className="grid grid-cols-3 gap-2">

@@ -183,7 +183,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
               {step === 2 && "Step 2 of 3: Target Band & Module Goals"}
               {step === 3 && "Step 3 of 3: Study Duration & Daily Schedule"}
             </h2>
-            <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               <span>Personalized Diagnostic</span>
               <span aria-hidden="true">·</span>
               <span>5 to 120 Days Timeline</span>
@@ -540,7 +540,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                       }`}
                     >
                       <div className="text-xs font-bold">{opt.label}</div>
-                      <div className="text-2xs text-slate-500 dark:text-slate-400 truncate mt-0.5">{opt.note}</div>
+                      <div className="text-2xs text-slate-500 dark:text-slate-400 leading-snug mt-0.5">{opt.note}</div>
                     </button>
                   ))}
                 </div>

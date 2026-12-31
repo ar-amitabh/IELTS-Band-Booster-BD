@@ -68,12 +68,12 @@ export const DailyLoginDropModal: React.FC<DailyLoginDropModalProps> = ({
         </button>
 
         {/* Top Header Badge */}
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-teal-100 dark:bg-teal-900 flex items-center justify-center text-teal-800 dark:text-teal-100">
+        <div className="flex items-center gap-3 pr-8">
+          <div className="shrink-0 w-12 h-12 rounded-xl bg-teal-100 dark:bg-teal-900 flex items-center justify-center text-teal-800 dark:text-teal-100">
             <Gift className="w-6 h-6" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="text-xs font-mono font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1">
                 <Flame className="w-3.5 h-3.5 text-amber-500" />
                 Daily Streak Shield Active
@@ -98,9 +98,9 @@ export const DailyLoginDropModal: React.FC<DailyLoginDropModalProps> = ({
 
         {/* Academic Word of the Day Card */}
         <div className="p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl space-y-3 shadow-2xs">
-          <div className="flex items-start justify-between">
+          <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-x-2">
                 <h3 className="text-lg font-bold font-serif text-slate-900 dark:text-white">
                   {currentDayDrop.academicWord}
                 </h3>
@@ -147,7 +147,7 @@ export const DailyLoginDropModal: React.FC<DailyLoginDropModalProps> = ({
 
         {/* 45-Second Daily Micro-Drill */}
         <div className="space-y-3 pt-1">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-x-2">
             <span className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
               <Award className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
               45-Second Micro-Checkin (+25 XP)

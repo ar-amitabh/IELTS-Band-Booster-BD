@@ -107,7 +107,7 @@ export const WeaknessDiagnosticRadar: React.FC<WeaknessDiagnosticRadarProps> = (
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
         <div>
-          <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium mb-1">
+          <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500 dark:text-slate-400 font-medium mb-1">
             <span>Surgical Error Analysis</span>
             <span aria-hidden="true">·</span>
             <span>Task Submission Analytics</span>
@@ -126,7 +126,7 @@ export const WeaknessDiagnosticRadar: React.FC<WeaknessDiagnosticRadarProps> = (
           <button
             onClick={handleRunDiagnosis}
             disabled={loading}
-            className="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-2"
+            className="px-5 py-2.5 bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold rounded-lg shadow-xs transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-2"
           >
             <span>{loading ? 'Diagnosing Errors...' : '🎯 Run AI Deep Weakness Audit'}</span>
           </button>
