@@ -12,17 +12,7 @@ interface DailySchedulerProps {
   onOpenSpeaking: () => void;
 }
 
-const LOCAL_STORAGE_KEY_REMINDERS = 'ielts_prepmaster_reminder_settings_v1';
 const LOCAL_STORAGE_KEY_SCHEDULE_CACHE = 'ielts_prepmaster_cached_schedule_v1';
-
-interface ReminderSettings {
-  pushEnabled: boolean;
-  pushTime: string;
-  emailSmsEnabled: boolean;
-  contactType: 'email' | 'sms';
-  contactValue: string;
-  reminderCadence: 'morning' | 'slot_30m' | 'evening';
-}
 
 export const DailyScheduler: React.FC<DailySchedulerProps> = ({
   profile,
@@ -57,76 +47,6 @@ export const DailyScheduler: React.FC<DailySchedulerProps> = ({
 
   // Active timer modal
   const [activeTimerTask, setActiveTimerTask] = useState<DailyTask | null>(null);
-
-  // Reminder Settings State
-  const [reminders, setReminders] = useState<ReminderSettings>(() => {
-    try {
-      const saved = localStorage.getItem(LOCAL_STORAGE_KEY_REMINDERS);
-      if (saved) return JSON.parse(saved);
-    } catch {
-      // ignore
-    }
-    return {
-      pushEnabled: false,
-      pushTime: '08:30',
-      emailSmsEnabled: false,
-      contactType: 'email',
-      contactValue: '',
-      reminderCadence: 'slot_30m',
-    };
-  });
-
-  const [notificationPermission, setNotificationPermission] = useState<NotificationPermission>(
-    typeof Notification !== 'undefined' ? Notification.permission : 'default'
-  );
-  const [testNotificationSent, setTestNotificationSent] = useState<boolean>(false);
-  const [reminderSavedFeedback, setReminderSavedFeedback] = useState<boolean>(false);
-
-  const saveReminders = (newSettings: ReminderSettings) => {
-    setReminders(newSettings);
-    try {
-      localStorage.setItem(LOCAL_STORAGE_KEY_REMINDERS, JSON.stringify(newSettings));
-      setReminderSavedFeedback(true);
-      setTimeout(() => setReminderSavedFeedback(false), 2500);
-    } catch (e) {
-      console.error('Failed to save reminder settings:', e);
-    }
-  };
-
-  const handleRequestPushPermission = async () => {
-    if (typeof Notification === 'undefined') {
-      alert('Browser notifications are not supported in this browser environment.');
-      return;
-    }
-
-    try {
-      const permission = await Notification.requestPermission();
-      setNotificationPermission(permission);
-      if (permission === 'granted') {
-        saveReminders({ ...reminders, pushEnabled: true });
-        new Notification('IELTS PrepMaster Reminders Active! 🎯', {
-          body: `Daily reminders set for ${reminders.pushTime}. We'll keep you accountable every day to hit Band ${profile.targetBands.overall.toFixed(1)}!`,
-        });
-      } else {
-        saveReminders({ ...reminders, pushEnabled: false });
-      }
-    } catch (e) {
-      console.error('Push notification error:', e);
-    }
-  };
-
-  const handleTestNotification = () => {
-    if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-      new Notification('🔔 Time for Today’s IELTS Practice!', {
-        body: `Day ${selectedDay}: You have ${availableMinutes} minutes scheduled for ${priorityModule} & Reading. Keep your streak alive!`,
-      });
-      setTestNotificationSent(true);
-      setTimeout(() => setTestNotificationSent(false), 3000);
-    } else {
-      setTestNotificationSent(true);
-      setTimeout(() => setTestNotificationSent(false), 3000);
-    }
-  };
 
   const fetchDailySchedule = async (minutes: number = availableMinutes) => {
     setLoading(true);
@@ -368,150 +288,9 @@ export const DailyScheduler: React.FC<DailySchedulerProps> = ({
         </div>
       </div>
 
-      {/* Push Notifications & Email/SMS Reminders Control Card */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-7 shadow-xs space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-base">🔔</span>
-              <h3 className="text-base font-bold font-serif text-slate-900 dark:text-white">
-                Daily Study Reminders & Accountability Engine
-              </h3>
-            </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-              Daily practice is the single biggest determinant of IELTS success. Set push or email/SMS alerts to never miss a study window.
-            </p>
-          </div>
-
-          {reminderSavedFeedback && (
-            <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2.5 py-1 rounded-lg">
-              ✓ Preferences Synced
-            </span>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {/* Push Notifications Section */}
-          <div className="p-4 rounded-xl bg-slate-100/70 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="text-sm">📱</span>
-                <span className="text-xs font-bold text-slate-900 dark:text-white">Browser Push Reminders</span>
-              </div>
-              <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
-                notificationPermission === 'granted'
-                  ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800'
-                  : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
-              }`}>
-                {notificationPermission === 'granted' ? 'Active' : 'Permission Required'}
-              </span>
-            </div>
-
-            <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-              Receive a daily desktop or mobile push alert directly before your scheduled session.
-            </p>
-
-            <div className="flex items-center gap-3 pt-1">
-              <div className="flex-1">
-                <label className="text-[10px] font-semibold text-slate-600 dark:text-slate-400 block mb-1 uppercase tracking-wider">
-                  Reminder Time
-                </label>
-                <input
-                  type="time"
-                  value={reminders.pushTime}
-                  onChange={e => saveReminders({ ...reminders, pushTime: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs border border-slate-200 dark:border-slate-700 rounded-md bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-mono"
-                />
-              </div>
-
-              <div className="pt-4 flex gap-2">
-                {notificationPermission !== 'granted' ? (
-                  <button
-                    onClick={handleRequestPushPermission}
-                    className="px-3.5 py-1.5 bg-slate-900 dark:bg-teal-600 hover:bg-slate-800 dark:hover:bg-teal-500 text-white text-xs font-semibold rounded-lg shadow-xs transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    Enable Push Alerts
-                  </button>
-                ) : (
-                  <button
-                    onClick={handleTestNotification}
-                    className="px-3.5 py-1.5 bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 dark:hover:bg-slate-600 text-white text-xs font-semibold rounded-lg shadow-xs transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    Test Notification
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {testNotificationSent && (
-              <div className="p-2.5 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 rounded-lg text-xs text-teal-950 dark:text-teal-200 flex items-center gap-2 animate-in fade-in">
-                <span>🔔</span>
-                <span><strong>Alert Active:</strong> Day {selectedDay} study session ready! Keep up the momentum.</span>
-              </div>
-            )}
-          </div>
-
-          {/* Email / SMS Reminders Section */}
-          <div className="p-4 rounded-xl bg-slate-100/70 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="text-sm">✉️</span>
-                <span className="text-xs font-bold text-slate-900 dark:text-white">Email & SMS Alerts</span>
-              </div>
-              <label className="relative inline-flex items-center cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={reminders.emailSmsEnabled}
-                  onChange={e => saveReminders({ ...reminders, emailSmsEnabled: e.target.checked })}
-                  className="sr-only peer"
-                />
-                <div className="w-9 h-5 bg-slate-200 dark:bg-slate-700 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-teal-600"></div>
-              </label>
-            </div>
-
-            <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-              Get an automated daily agenda email or SMS text with your tasks and high-ROI examiner tips.
-            </p>
-
-            <div className="space-y-2 pt-1">
-              <div className="flex gap-2">
-                <select
-                  value={reminders.contactType}
-                  disabled={!reminders.emailSmsEnabled}
-                  onChange={e => saveReminders({ ...reminders, contactType: e.target.value as any })}
-                  className="px-2 py-1.5 text-xs border border-slate-200 dark:border-slate-700 rounded-md bg-white dark:bg-slate-900 text-slate-900 dark:text-white disabled:opacity-50"
-                >
-                  <option value="email">Email</option>
-                  <option value="sms">SMS Text</option>
-                </select>
-
-                <input
-                  type={reminders.contactType === 'email' ? 'email' : 'tel'}
-                  placeholder={reminders.contactType === 'email' ? 'name@example.com' : '+1 (555) 000-0000'}
-                  value={reminders.contactValue}
-                  disabled={!reminders.emailSmsEnabled}
-                  onChange={e => saveReminders({ ...reminders, contactValue: e.target.value })}
-                  className="flex-1 px-3 py-1.5 text-xs border border-slate-200 dark:border-slate-700 rounded-md bg-white dark:bg-slate-900 text-slate-900 dark:text-white disabled:opacity-50"
-                />
-              </div>
-
-              <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 pt-1">
-                <span>Alert Cadence:</span>
-                <select
-                  value={reminders.reminderCadence}
-                  disabled={!reminders.emailSmsEnabled}
-                  onChange={e => saveReminders({ ...reminders, reminderCadence: e.target.value as any })}
-                  className="text-xs bg-transparent border-0 text-slate-800 dark:text-slate-200 font-semibold cursor-pointer disabled:opacity-50"
-                >
-                  <option value="morning">Daily Morning Briefing (07:30 AM)</option>
-                  <option value="slot_30m">30 Min Before Scheduled Slot</option>
-                  <option value="evening">Evening Streak Safeguard (09:00 PM)</option>
-                </select>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <p className="text-xs text-slate-600 dark:text-slate-400">
+        Want reminders? In the IELTS Sprint tab, add your sprint days to your own calendar with the .ics buttons, then turn on alerts in your calendar app.
+      </p>
 
       {/* Today's Adaptive Schedule Breakdown */}
       {schedule && (
@@ -568,7 +347,7 @@ export const DailyScheduler: React.FC<DailySchedulerProps> = ({
                 Today's Actionable Micro-Tasks ({schedule.tasks.length} Sessions)
               </h2>
               <span className="text-xs text-rose-600 dark:text-rose-400 font-mono font-bold">
-                🎯 100% High-Yield Bottlenecks Only
+                🎯 Focused on your weak areas
               </span>
             </div>
 

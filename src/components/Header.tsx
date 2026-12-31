@@ -61,7 +61,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           {/* Zone 2: Navigation Links with expressive icons */}
-          <nav className="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-600 dark:text-slate-300">
+          <nav className="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-600 dark:text-slate-300">
             <button
               onClick={() => setActiveTab('today')}
               className={`flex items-center gap-1.5 pb-1 transition-colors cursor-pointer whitespace-nowrap ${
@@ -84,6 +84,18 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <Compass className="w-4 h-4" />
               <span>Study Roadmap</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('daily')}
+              className={`flex items-center gap-1.5 pb-1 transition-colors cursor-pointer whitespace-nowrap ${
+                activeTab === 'daily'
+                  ? 'text-teal-800 dark:text-teal-300 border-b-2 border-teal-600 dark:border-teal-400 font-bold'
+                  : 'hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <CalendarCheck className="w-4 h-4" />
+              <span>Daily Plan</span>
             </button>
 
             <button
@@ -281,6 +293,18 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <Compass className="w-3.5 h-3.5" />
             <span>Roadmap</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('daily')}
+            className={`flex items-center gap-1 px-2.5 py-1 rounded whitespace-nowrap ${
+              activeTab === 'daily'
+                ? 'text-teal-800 dark:text-teal-300 font-bold bg-teal-50 dark:bg-slate-800'
+                : 'text-slate-600 dark:text-slate-400'
+            }`}
+          >
+            <CalendarCheck className="w-3.5 h-3.5" />
+            <span>Daily</span>
           </button>
 
           <button

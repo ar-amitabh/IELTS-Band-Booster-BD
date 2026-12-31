@@ -51,6 +51,7 @@ Everything a student needs for the last few weeks before the test, on one screen
 - **IELTS Sprint tab (offline):** sprint planner, daily habits, targets and band calculator, raw score converter, mock log, review routine and error log, computer test tips, weekly practice set, Writing/Speaking self-check, tips for Bangla speakers.
 - **Sprint Guide tab (offline):** expert tips for all four skills, band 7 Writing templates and model answers, Speaking models and phrase banks, Listening and Reading playbooks, a practice zone with read-aloud drills and quizzes, a 12-day countdown, test-day checklist and IELTS news.
 - **Today's Mission and Roadmap:** a personalised plan from your current and target bands, with a 10-minute fallback mission for busy days.
+- **Daily Plan:** today's tasks for the minutes you have, with a study timer, a weak-area focus card and a weakness check.
 - **Writing Lab:** sample prompts, live automatic checks while you type, AI feedback by criterion when a key is set.
 - **Speaking Lab:** timed long-turn practice with follow-up questions.
 - **Weakness tracker, streaks and daily practice drops** to keep a habit going.

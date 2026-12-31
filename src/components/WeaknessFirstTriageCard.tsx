@@ -23,18 +23,18 @@ const IELTS_SUB_SKILL_TRIAGE: SubSkillTriageItem[] = [
     id: 'l_sec_1_2',
     module: 'Listening',
     title: 'Listening Section 1 & 2 (Form Filling & Basic Dialogue)',
-    whyLowOrHigh: 'Almost all candidates aiming for Band 7+ already score 9–10/10 here. Grinding Section 1 wastes 30 minutes daily without moving your band.',
+    whyLowOrHigh: 'Most students aiming for Band 7 already do well here. Practising Section 1 again and again rarely moves your band.',
     defaultStatus: 'eliminated_low_priority',
-    examinerInsight: 'Band 6.0 and Band 8.0 candidates perform identically on Section 1. Do not waste study hours on basic form filling.',
+    examinerInsight: 'Section 1 rarely separates a Band 6 from a Band 8. Keep it as a warm-up and put your hours into the harder sections.',
     timeImpact: 'Saved 35 min/day',
   },
   {
     id: 'l_sec_3_4',
     module: 'Listening',
     title: 'Listening Section 3 & 4 (Academic Monologues & Distractor Traps)',
-    whyLowOrHigh: 'Speaker self-corrections, fast academic pace, and multiple-choice distractors are where 90% of students lose bands.',
+    whyLowOrHigh: 'Speakers correcting themselves, a fast academic pace and multiple-choice distractors are where many students lose marks.',
     defaultStatus: 'critical_bottleneck',
-    examinerInsight: 'Section 4 tests prediction and rapid synonym recognition. This is the sole differentiator between Band 6.5 and 8.0.',
+    examinerInsight: 'Section 4 tests prediction and quick recognition of synonyms, which often separates a Band 6.5 from a Band 8.',
     timeImpact: 'Allocate 80% of Listening Time',
   },
   {
@@ -50,9 +50,9 @@ const IELTS_SUB_SKILL_TRIAGE: SubSkillTriageItem[] = [
     id: 'r_tfng_headings',
     module: 'Reading',
     title: 'Reading Passage 3: True / False / Not Given & Headings Traps',
-    whyLowOrHigh: 'Conflating FALSE with NOT GIVEN and falling for keyword distractors in headings accounts for 65% of all reading errors.',
+    whyLowOrHigh: 'Mixing up FALSE and NOT GIVEN, and choosing headings because a keyword matches, are among the most common reading errors.',
     defaultStatus: 'critical_bottleneck',
-    examinerInsight: 'Senior examiners specifically design distractors where keywords match the passage but the core assertion is contradicted or unmentioned.',
+    examinerInsight: 'Many questions use words from the passage while the idea itself is contradicted or never stated, so check meaning, not words.',
     timeImpact: 'Allocate 75% of Reading Time',
   },
   {
@@ -68,7 +68,7 @@ const IELTS_SUB_SKILL_TRIAGE: SubSkillTriageItem[] = [
     id: 'w_evidence_cohesion',
     module: 'Writing',
     title: 'Writing Task 2: Specific Empirical Evidence & Cohesion Progression',
-    whyLowOrHigh: 'Supplying real studies, specific entities, and logical cause-and-effect chains is the exact threshold required to jump from Band 6.0 to 7.5+.',
+    whyLowOrHigh: 'Clear examples and a logical chain of cause and effect are what move an essay from Band 6 towards Band 7 and above.',
     defaultStatus: 'critical_bottleneck',
     examinerInsight: 'Band 7+ requires well-supported arguments. One well-elaborated point with an empirical example outscores three superficial lists.',
     timeImpact: 'Allocate 85% of Writing Time',
@@ -86,9 +86,9 @@ const IELTS_SUB_SKILL_TRIAGE: SubSkillTriageItem[] = [
     id: 's_part_2_3_fluency',
     module: 'Speaking',
     title: 'Speaking Part 2 & 3: 2-Minute Uninterrupted Flow & Abstract Nuance',
-    whyLowOrHigh: 'Stalling at 1 minute 15 seconds or giving shallow 1-sentence answers in Part 3 directly pulls fluency down to Band 5.5.',
+    whyLowOrHigh: 'Running out of things to say in Part 2, or giving one-sentence answers in Part 3, pulls your fluency score down.',
     defaultStatus: 'critical_bottleneck',
-    examinerInsight: 'Examiners listen for discourse markers that buy cognitive thinking time without pausing (e.g., "The preponderance of opinion...").',
+    examinerInsight: "Natural linking phrases such as 'That is a good question, I would say...' give you thinking time without long pauses.",
     timeImpact: 'Allocate 80% of Speaking Time',
   }
 ];
@@ -130,7 +130,7 @@ export const WeaknessFirstTriageCard: React.FC<WeaknessFirstTriageCardProps> = (
             Surgical Weakness Calibration & Low-Yield Task Elimination
           </h2>
           <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 max-w-2xl leading-relaxed">
-            Unlike other IELTS apps that force you to practice easy tasks like Listening 1 & 2 or Reading Passage 1, PrepMaster filters out low-yield tasks you already know. <strong>We dedicate 85% of your daily minutes exclusively to the exact sub-skills capping your band.</strong>
+            Pick the traps that cost you marks most often, and today's plan spends most of its time on them instead of on tasks you already do well.
           </p>
         </div>
 
@@ -191,10 +191,10 @@ export const WeaknessFirstTriageCard: React.FC<WeaknessFirstTriageCardProps> = (
         <div className="p-3 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 rounded-lg text-xs text-emerald-900 dark:text-emerald-200 flex items-center justify-between animate-in fade-in">
           <span className="flex items-center gap-2">
             <span>🎯</span>
-            <span><strong>Triage Active:</strong> Today's Daily Schedule re-calibrated. Low-priority tasks removed, high-yield bottleneck drills prioritized.</span>
+            <span><strong>Plan rebuilt:</strong> today's tasks are refreshed. Spend most of each skill's time on the focus areas above.</span>
           </span>
           <span className="font-mono text-[10px] bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-emerald-300 dark:border-emerald-700">
-            Synced
+            Saved
           </span>
         </div>
       )}

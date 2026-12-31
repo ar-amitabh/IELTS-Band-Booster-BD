@@ -103,7 +103,7 @@ export const WeaknessDiagnosticRadar: React.FC<WeaknessDiagnosticRadarProps> = (
   const activeErrorsList = getRecurringErrors();
 
   return (
-    <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-xs space-y-6">
+    <div className="bg-white text-slate-900 border border-slate-200 rounded-xl p-6 sm:p-8 shadow-xs space-y-6">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
         <div>

@@ -10,11 +10,14 @@ All notable changes are listed here. Versions follow [semantic versioning](https
 - `src/core/sprint.ts`: answer checking that forgives spaces and capitals but not spelling, plus read-aloud helpers, with tests.
 - **Print** button in the Sprint planner that prints the full study plan without menus or buttons (#15, thanks @MakaBaka67).
 - Tests for the halfway point of the Writing and Speaking self-checks (#14, thanks @MakaBaka67).
+- **Daily Plan** tab: the daily scheduler, the weak-area focus card and the weakness check were built but no tab opened them; they now have their own tab.
 
 ### Changed
 - Default theme is now IELTS Sprint's: cobalt blue and coral on ink-tinted neutrals, Sora headings and Source Sans 3 body text, in light and dark mode.
 
 ### Fixed
+- The daily scheduler's reminder card promised push, email and SMS reminders that were never sent and asked for an email or phone number; it is replaced by a pointer to the calendar (.ics) export.
+- The weak-area focus card no longer quotes invented statistics, and its button now says what it really does.
 - Review days and the light day before the test were labelled with one skill (for example "Listening"); they now say "All skills".
 - `npm run build:demo` and `npm run clean` now also work in the Windows command prompt.
 - The toolkit's privacy line now says what really stays on your device; the README notes that fonts load from Google Fonts.
