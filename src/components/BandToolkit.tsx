@@ -570,7 +570,7 @@ function StudyPlanner({ profile, onOpenTool }: { profile: StudentProfile | null;
                         const drill = drillById.get(b.drillId);
                         return (
                           <div key={i} className="text-slate-700 dark:text-slate-300">
-                            <span className="font-mono">{b.minutes} min</span> {SKILL_LABELS[b.skill]}: {b.title}
+                            <span className="font-mono">{b.minutes} min</span> {b.drillId === 'review' || b.drillId === 'taper' ? 'All skills' : SKILL_LABELS[b.skill]}: {b.title}
                             {drill && <span className="text-slate-500 dark:text-slate-400"> ({drill.steps[0]})</span>}
                           </div>
                         );

@@ -15,6 +15,7 @@ All notable changes are listed here. Versions follow [semantic versioning](https
 - Default theme is now IELTS Sprint's: cobalt blue and coral on ink-tinted neutrals, Sora headings and Source Sans 3 body text, in light and dark mode.
 
 ### Fixed
+- Review days and the light day before the test were labelled with one skill (for example "Listening"); they now say "All skills".
 - `npm run build:demo` and `npm run clean` now also work in the Windows command prompt.
 - The toolkit's privacy line now says what really stays on your device; the README notes that fonts load from Google Fonts.
 - Corrected claims that went beyond the official band descriptors or had no source: the Task 1 overview "cap", an invented survey statistic in a model paragraph, "guaranteed" and "99%" labels, and fixed-timing claims about Listening distractors.
