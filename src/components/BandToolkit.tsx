@@ -1161,7 +1161,7 @@ export const BandToolkit: React.FC<{ profile: StudentProfile | null }> = ({ prof
         <div className="text-xs font-mono font-semibold text-teal-700 dark:text-teal-400 uppercase tracking-wider">Free · Offline · No account needed</div>
         <h1 className="text-2xl font-bold font-serif text-slate-900 dark:text-white mt-1">IELTS Sprint toolkit</h1>
         <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 max-w-2xl">
-          Everything on this page runs in your browser. Nothing is sent anywhere, and it works without an AI key.
+          Everything on this page runs in your browser and works without an AI key. Your plans, logs and answers stay on this device and are never sent anywhere.
         </p>
       </div>
 

@@ -9,7 +9,7 @@ import {
  * True when the app is built as a static site with no server, for example the
  * GitHub Pages demo. Every feature then uses the built-in rule-based answers.
  */
-export const IS_STATIC_DEMO = import.meta.env.VITE_STATIC_DEMO === 'true';
+export const IS_STATIC_DEMO = import.meta.env.VITE_STATIC_DEMO === 'true' || import.meta.env.MODE === 'demo';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 function offlineAnswer(path: string, body: any): any {

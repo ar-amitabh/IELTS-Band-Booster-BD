@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+# This project keeps bun.lock; npm users should not commit an npm lock file.
+package-lock.json

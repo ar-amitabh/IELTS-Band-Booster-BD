@@ -8,11 +8,15 @@ All notable changes are listed here. Versions follow [semantic versioning](https
 - **Sprint Guide** tab, merged from IELTS Sprint and free to use without a plan: 60 tips paraphrased from British Council, IDP and examiner advice, band 7 Writing frames (five Task 2 types, Task 1 Academic, three General Training letters) with annotated model answers, Speaking phrase banks and models, Listening and Reading playbooks, traps for each skill, a 12-day countdown, test-day checklist and a dated "what's new in IELTS" timeline.
 - **Practice zone**: test-timed practice timer with fresh questions, read-aloud Listening drills (number pairs, phone numbers, spelled names, dates, prices and a Part 1 form), a Reading passage with headings, completion and multiple choice, a True/False/Not Given quiz and spot-the-mistake.
 - `src/core/sprint.ts`: answer checking that forgives spaces and capitals but not spelling, plus read-aloud helpers, with tests.
+- **Print** button in the Sprint planner that prints the full study plan without menus or buttons (#15, thanks @MakaBaka67).
+- Tests for the halfway point of the Writing and Speaking self-checks (#14, thanks @MakaBaka67).
 
 ### Changed
 - Default theme is now IELTS Sprint's: cobalt blue and coral on ink-tinted neutrals, Sora headings and Source Sans 3 body text, in light and dark mode.
 
 ### Fixed
+- `npm run build:demo` and `npm run clean` now also work in the Windows command prompt.
+- The toolkit's privacy line now says what really stays on your device; the README notes that fonts load from Google Fonts.
 - Corrected claims that went beyond the official band descriptors or had no source: the Task 1 overview "cap", an invented survey statistic in a model paragraph, "guaranteed" and "99%" labels, and fixed-timing claims about Listening distractors.
 
 ## [0.1.0] - 2026-12-26

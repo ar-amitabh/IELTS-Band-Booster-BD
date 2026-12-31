@@ -30,7 +30,7 @@ Most students preparing for IELTS hit the same problems:
 | "I want quick practice with instant answers." | **Practice zone:** test-timed Speaking and Writing timer with fresh questions, read-aloud Listening drills (numbers, phone numbers, spelled names, dates, prices, a Part 1 form), a Reading passage, a True/False/Not Given quiz and spot-the-mistake. |
 | "I need feedback but cannot afford a tutor." | **Optional AI feedback** with your own Gemini key: personalised plans, daily schedules and essay feedback. Without a key, honest rule-based fallbacks are used. |
 
-Everything in the toolkit runs on your device. Nothing is uploaded unless you turn on AI feedback or cloud backup.
+Everything in the toolkit runs on your device. Your plans, logs and answers are never uploaded unless you turn on AI feedback or cloud backup. The page loads its fonts from Google Fonts, so Google sees that the page was opened.
 
 ## The IELTS Sprint (open the app, then the **IELTS Sprint** tab)
 
@@ -138,6 +138,7 @@ Look for issues labelled **good first issue**, and read [CONTRIBUTING.md](CONTRI
 ## Privacy
 
 - The toolkit, planner, mock log and self-checks keep data in your browser's local storage only.
+- The page loads its fonts from Google Fonts. Google can see your IP address when the fonts load, but none of your study data.
 - Essays are sent to the server, and from there to Google's Gemini API, only when the person running the app has set a `GEMINI_API_KEY` and you ask for feedback.
 - Cloud backup only exists if the person running the app connects their own Firebase project and you choose to sign in.
 

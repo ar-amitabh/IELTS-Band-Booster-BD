@@ -7,14 +7,14 @@ IELTS Band Booster BD is a learning project for students, teachers, and first-ti
 - Be kind, patient, and clear.
 - Welcome beginners and explain feedback in plain words.
 - Respect different countries, languages, religions, and learning speeds.
-- Give credit for other people work.
+- Give credit for other people's work.
 - Write original practice material. Do not copy real IELTS test questions or paid course content.
 
 ## Not acceptable
 
 - Harassment, insults, discrimination, or personal attacks.
 - Spam, fake engagement, bought stars, or automated pull requests.
-- Sharing another person private data, passwords, API keys, or documents.
+- Sharing another person's private data, passwords, API keys, or documents.
 - Selling answers, certificates, or guaranteed band scores.
 
 ## Enforcement

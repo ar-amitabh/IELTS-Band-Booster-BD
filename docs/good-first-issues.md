@@ -22,7 +22,9 @@ Add a short Bangla line under each Toolkit heading (for example under "Band calc
 
 Add 3 drills to `src/core/drills.ts` for short Part 1 answers (familiar topics, giving reasons, avoiding one-word answers). Follow the format in CONTRIBUTING.md.
 
-## 5. Print view for the study plan
+## 5. Print view for the study plan (done)
+**Done in #15 by @MakaBaka67.**
+
 **Labels:** good first issue, enhancement
 
 Add a "Print" button to the Study planner that prints the day list cleanly (no header, no buttons) using a print stylesheet.
@@ -32,7 +34,9 @@ Add a "Print" button to the Study planner that prints the day list cleanly (no h
 
 Draw a simple line of overall band per mock date in the Mock log using SVG, with no new dependencies.
 
-## 7. Write tests for the self-check scoring edge cases
+## 7. Write tests for the self-check scoring edge cases (done)
+**Done in #14 by @MakaBaka67.**
+
 **Labels:** good first issue, tests
 
 Add tests in `src/core/core.test.ts` for `scoreRubric` with exactly half the boxes ticked in each criterion, and for the Speaking rubric.
