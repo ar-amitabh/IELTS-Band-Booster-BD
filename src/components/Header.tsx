@@ -49,19 +49,19 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Zone 1: Brand wordmark with dynamic emblem */}
           <button
             onClick={() => setActiveTab('today')}
-            className="flex items-center gap-2.5 text-left group cursor-pointer"
+            className="flex items-center gap-2.5 text-left group cursor-pointer shrink-0"
           >
             <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-teal-600 to-indigo-600 flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
               <Target className="w-4 h-4" />
             </div>
-            <div className="text-xl font-bold tracking-tight text-slate-900 dark:text-white transition-colors">
+            <div className="text-xl font-bold tracking-tight whitespace-nowrap text-slate-900 dark:text-white transition-colors">
               <span className="font-serif italic font-normal text-teal-700 dark:text-teal-400 mr-1.5">IELTS</span>
               <span>Band Booster</span>
             </div>
           </button>
 
           {/* Zone 2: Navigation Links with expressive icons */}
-          <nav className="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+          <nav className="hidden xl:flex items-center gap-4 [&_svg]:hidden 2xl:[&_svg]:block text-xs font-semibold text-slate-600 dark:text-slate-300">
             <button
               onClick={() => setActiveTab('today')}
               className={`flex items-center gap-1.5 pb-1 transition-colors cursor-pointer whitespace-nowrap ${
@@ -160,7 +160,7 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
 
           {/* Zone 3: Google Sign-In + Daily Drop Gift + Theme Toggle + Primary Action */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             {/* Google Sign-In / User Profile Button */}
             {user ? (
               <div className="relative">
@@ -270,7 +270,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Mobile nav bar with expressive icons */}
-        <div className="md:hidden flex items-center justify-around border-t border-slate-100 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-900 px-2 py-2 overflow-x-auto text-xs">
+        <div className="xl:hidden flex items-center justify-around border-t border-slate-100 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-900 px-2 py-2 overflow-x-auto text-xs">
           <button
             onClick={() => setActiveTab('today')}
             className={`flex items-center gap-1 px-2.5 py-1 rounded whitespace-nowrap ${
