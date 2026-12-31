@@ -17,6 +17,7 @@ All notable changes are listed here. Versions follow [semantic versioning](https
 
 ### Fixed
 - The daily scheduler's reminder card promised push, email and SMS reminders that were never sent and asked for an email or phone number; it is replaced by a pointer to the calendar (.ics) export.
+- New students no longer see three sample mistakes in their weakness log as if they had made them; the log starts empty.
 - The weak-area focus card no longer quotes invented statistics, and its button now says what it really does.
 - Review days and the light day before the test were labelled with one skill (for example "Listening"); they now say "All skills".
 - `npm run build:demo` and `npm run clean` now also work in the Windows command prompt.

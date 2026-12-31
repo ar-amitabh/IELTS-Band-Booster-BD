@@ -32,7 +32,7 @@ interface WeaknessAnalysis {
 const COMMON_IELTS_TRAPS = [
   { id: 'w_t2_examples', module: 'Writing', label: 'Lack of specific real-world examples in Task 2 body paragraphs' },
   { id: 'w_cc_repetitive', module: 'Writing', label: 'Repetitive mechanical linkers (Firstly, Secondly, Furthermore)' },
-  { id: 'w_t1_no_overview', module: 'Writing', label: 'Missing or data-heavy Task 1 overview (caps at Band 5)' },
+  { id: 'w_t1_no_overview', module: 'Writing', label: 'Missing or data-heavy Task 1 overview' },
   { id: 'r_tfng_confusion', module: 'Reading', label: 'Conflating False (contradicted) with Not Given (unmentioned)' },
   { id: 'r_headings_trap', module: 'Reading', label: 'Falling for paragraph heading distractors with keyword matching' },
   { id: 'r_p3_time_out', module: 'Reading', label: 'Running out of time on Passage 3 due to slow Passage 1 & 2 pacing' },

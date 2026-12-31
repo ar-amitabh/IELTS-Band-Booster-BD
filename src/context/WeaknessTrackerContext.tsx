@@ -38,64 +38,15 @@ interface WeaknessTrackerContextType {
 
 const WeaknessTrackerContext = createContext<WeaknessTrackerContextType | null>(null);
 
+// New students start with an empty log: only mistakes they really make are tracked.
 const DEFAULT_INITIAL_STATE: WeaknessTrackerState = {
-  errors: {
-    'w_t2_examples': {
-      id: 'w_t2_examples',
-      module: 'Writing',
-      skillTag: 'Task Response: Superficial Listing',
-      description: 'Arguments lack specific empirical, statistical, or real-world exemplification.',
-      frequency: 2,
-      firstSeen: new Date(Date.now() - 3 * 86400000).toISOString(),
-      lastSeen: new Date().toISOString(),
-      severity: 'critical',
-      status: 'active',
-      associatedSubmissions: [
-        {
-          submissionType: 'writing',
-          date: new Date().toISOString(),
-          details: 'Body paragraphs list generalized claims without specific studies or institutional cases.',
-          scoreBand: 5.5,
-        },
-      ],
-    },
-    'r_tfng_distractor': {
-      id: 'r_tfng_distractor',
-      module: 'Reading',
-      skillTag: 'Reading: False vs Not Given Razor',
-      description: 'Conflating unverified information with direct contradictions in scientific passages.',
-      frequency: 2,
-      firstSeen: new Date(Date.now() - 2 * 86400000).toISOString(),
-      lastSeen: new Date().toISOString(),
-      severity: 'critical',
-      status: 'active',
-      associatedSubmissions: [
-        {
-          submissionType: 'reading',
-          date: new Date().toISOString(),
-          details: 'Marked FALSE when text did not explicitly confirm or deny the premise.',
-        },
-      ],
-    },
-    'l_audio_distractor': {
-      id: 'l_audio_distractor',
-      module: 'Listening',
-      skillTag: 'Listening: Speaker Self-Correction',
-      description: 'Recording the initial number or date before speaker corrects themselves.',
-      frequency: 1,
-      firstSeen: new Date(Date.now() - 1 * 86400000).toISOString(),
-      lastSeen: new Date().toISOString(),
-      severity: 'moderate',
-      status: 'active',
-      associatedSubmissions: [],
-    },
-  },
-  recurringTripwires: ['Task Response: Superficial Listing', 'Reading: False vs Not Given Razor'],
+  errors: {},
+  recurringTripwires: [],
   moduleHealth: {
-    Writing: { activeErrorCount: 1, severityScore: 75, dominantWeakness: 'Task Response: Superficial Listing' },
-    Reading: { activeErrorCount: 1, severityScore: 70, dominantWeakness: 'Reading: False vs Not Given Razor' },
-    Listening: { activeErrorCount: 1, severityScore: 40, dominantWeakness: 'Listening: Speaker Self-Correction' },
-    Speaking: { activeErrorCount: 0, severityScore: 20, dominantWeakness: null },
+    Writing: { activeErrorCount: 0, severityScore: 0, dominantWeakness: null },
+    Reading: { activeErrorCount: 0, severityScore: 0, dominantWeakness: null },
+    Listening: { activeErrorCount: 0, severityScore: 0, dominantWeakness: null },
+    Speaking: { activeErrorCount: 0, severityScore: 0, dominantWeakness: null },
   },
   lastUpdated: new Date().toISOString(),
 };
