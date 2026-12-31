@@ -113,37 +113,37 @@ export const DailyScheduler: React.FC<DailySchedulerProps> = ({
     switch (status) {
       case 'completed':
         return (
-          <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded flex items-center gap-1">
+          <span className="text-2xs font-mono font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded flex items-center gap-1">
             <span>✓</span> COMPLETED
           </span>
         );
       case 'in_progress':
         return (
-          <span className="text-[10px] font-mono font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded flex items-center gap-1">
+          <span className="text-2xs font-mono font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 px-2 py-0.5 rounded flex items-center gap-1">
             <span>⚡</span> IN PROGRESS
           </span>
         );
       case 'skipped':
         return (
-          <span className="text-[10px] font-mono font-bold text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded flex items-center gap-1">
+          <span className="text-2xs font-mono font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded flex items-center gap-1">
             <span>↷</span> SKIPPED
           </span>
         );
       case 'postponed':
         return (
-          <span className="text-[10px] font-mono font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded flex items-center gap-1">
+          <span className="text-2xs font-mono font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 px-2 py-0.5 rounded flex items-center gap-1">
             <span>→</span> POSTPONED
           </span>
         );
       case 'partially_completed':
         return (
-          <span className="text-[10px] font-mono font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded flex items-center gap-1">
+          <span className="text-2xs font-mono font-bold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950 border border-sky-200 dark:border-sky-800 px-2 py-0.5 rounded flex items-center gap-1">
             <span>◐</span> PARTIAL
           </span>
         );
       default:
         return (
-          <span className="text-[10px] font-mono font-bold text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded">
+          <span className="text-2xs font-mono font-bold text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded">
             PENDING
           </span>
         );
@@ -188,7 +188,7 @@ export const DailyScheduler: React.FC<DailySchedulerProps> = ({
         {/* The Question: When will you be available today? */}
         <div className="mt-6 space-y-5">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
               How much time do you have to study today?
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-6 gap-2">
@@ -214,7 +214,7 @@ export const DailyScheduler: React.FC<DailySchedulerProps> = ({
                   }`}
                 >
                   <div className="text-sm font-mono">{opt.label}</div>
-                  <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{opt.note}</div>
+                  <div className="text-2xs text-slate-500 dark:text-slate-400 mt-0.5">{opt.note}</div>
                 </button>
               ))}
             </div>
@@ -222,7 +222,7 @@ export const DailyScheduler: React.FC<DailySchedulerProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 Preferred Study Slot
               </label>
               <select
@@ -238,7 +238,7 @@ export const DailyScheduler: React.FC<DailySchedulerProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 Today's Priority Focus
               </label>
               <select
@@ -254,7 +254,7 @@ export const DailyScheduler: React.FC<DailySchedulerProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 Current Energy Level
               </label>
               <div className="grid grid-cols-3 gap-1">
@@ -280,7 +280,7 @@ export const DailyScheduler: React.FC<DailySchedulerProps> = ({
             <button
               onClick={() => fetchDailySchedule(availableMinutes)}
               disabled={loading}
-              className="px-5 py-2.5 bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer shadow-xs disabled:opacity-50"
+              className="px-5 py-2.5 bg-teal-700 dark:bg-teal-600 hover:bg-teal-800 dark:hover:bg-teal-500 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer shadow-xs disabled:opacity-50"
             >
               {loading ? 'Re-optimizing Schedule...' : 'Recalculate Today\'s Breakdown →'}
             </button>
@@ -332,7 +332,7 @@ export const DailyScheduler: React.FC<DailySchedulerProps> = ({
                 <button
                   onClick={() => resetDayTasks(selectedDay)}
                   title="Reset tasks for this day"
-                  className="text-xs text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 cursor-pointer whitespace-nowrap"
+                  className="text-xs text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 cursor-pointer whitespace-nowrap"
                 >
                   Reset Day
                 </button>
@@ -374,7 +374,7 @@ export const DailyScheduler: React.FC<DailySchedulerProps> = ({
                         type="checkbox"
                         checked={isDone}
                         onChange={() => toggleTaskCompleted(task.id, selectedDay)}
-                        className="mt-1 h-4 w-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                        className="mt-1 h-4 w-4 rounded text-indigo-600 dark:text-indigo-300 focus:ring-indigo-500 cursor-pointer"
                       />
                       <div>
                         <div className="flex items-center gap-2 mb-1.5 flex-wrap">
@@ -440,11 +440,11 @@ export const DailyScheduler: React.FC<DailySchedulerProps> = ({
 
                       {/* Explicit Task State Quick Selector */}
                       <div className="flex items-center gap-1.5 pt-1">
-                        <span className="text-[10px] text-slate-400 font-medium">Status:</span>
+                        <span className="text-2xs text-slate-500 dark:text-slate-400 font-medium">Status:</span>
                         <select
                           value={currentStatus}
                           onChange={e => setTaskStatus(task.id, e.target.value as TaskStatus, selectedDay)}
-                          className="text-[11px] py-0.5 px-2 border border-slate-200 dark:border-slate-700 rounded bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer focus:outline-hidden"
+                          className="text-2xs py-0.5 px-2 border border-slate-200 dark:border-slate-700 rounded bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer focus:outline-hidden"
                         >
                           <option value="not_started">Pending</option>
                           <option value="in_progress">In Progress</option>

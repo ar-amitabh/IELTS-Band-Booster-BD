@@ -65,7 +65,7 @@ const label = 'block text-xs font-semibold text-slate-700 dark:text-slate-300 mb
 const input =
   'w-full px-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-white bg-white dark:bg-slate-800 focus:outline-hidden focus:ring-2 focus:ring-teal-500';
 const primaryButton =
-  'px-4 py-2 bg-slate-900 dark:bg-teal-600 hover:bg-slate-800 dark:hover:bg-teal-500 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer disabled:opacity-50';
+  'px-4 py-2 bg-teal-700 dark:bg-teal-600 hover:bg-teal-800 dark:hover:bg-teal-500 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer disabled:opacity-50';
 
 function fromProfile(profile: StudentProfile | null, which: 'currentBands' | 'targetBands', fallback: number): SkillBands {
   const b = profile?.[which];
@@ -199,7 +199,7 @@ function BandCalculator({ profile }: { profile: StudentProfile | null }) {
             ))}
           </ol>
         )}
-        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+        <p className="text-2xs text-slate-500 dark:text-slate-400">
           Routes are sorted by a rough effort score. Pushing Listening and Reading is usually the fastest route, because a few more correct answers raise the band, while Writing and Speaking move slower. Correct answers out of 40 are approximate.
         </p>
       </div>
@@ -246,7 +246,7 @@ function ScoreConverter() {
         <div className="p-3 rounded-xl bg-teal-50 dark:bg-slate-800 border border-teal-200 dark:border-teal-800 text-center">
           <div className="text-xs font-semibold text-teal-900 dark:text-teal-200">Approximate band</div>
           <div className="text-2xl font-bold font-mono text-teal-950 dark:text-teal-50">{result.band === null ? '–' : result.band.toFixed(1)}</div>
-          <div className="text-[11px] text-slate-600 dark:text-slate-400">{result.note}</div>
+          <div className="text-2xs text-slate-600 dark:text-slate-400">{result.note}</div>
         </div>
       </div>
 
@@ -827,7 +827,7 @@ function ErrorLog({ profile }: { profile: StudentProfile | null }) {
                     <td className="py-1 pr-2">{e.reason}</td>
                     <td className="py-1 pr-2">{e.fix}</td>
                     <td className="py-1 text-right">
-                      <button aria-label="Delete this error" className="text-slate-400 hover:text-rose-600 cursor-pointer" onClick={() => setEntries((prev) => prev.filter((x) => x.id !== e.id))}>
+                      <button aria-label="Delete this error" className="text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-300 cursor-pointer" onClick={() => setEntries((prev) => prev.filter((x) => x.id !== e.id))}>
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </td>
@@ -1007,7 +1007,7 @@ function MockLog({ profile }: { profile: StudentProfile | null }) {
                 <td className="py-1 text-right">
                   <button
                     aria-label={`Delete mock from ${r.entry.date}`}
-                    className="text-slate-400 hover:text-rose-600 cursor-pointer"
+                    className="text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-300 cursor-pointer"
                     onClick={() => setEntries((prev) => prev.filter((e) => e.id !== r.entry.id))}
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -1128,7 +1128,7 @@ function LanguageTips() {
           <li key={tip.id} className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-xs space-y-1.5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="font-bold text-slate-900 dark:text-white text-sm">{tip.title}</span>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">{tip.area}</span>
+              <span className="font-mono text-2xs text-slate-500 dark:text-slate-400">{tip.area}</span>
             </div>
             <p className="text-slate-700 dark:text-slate-300">{tip.why}</p>
             <p className="text-rose-800 dark:text-rose-300">
@@ -1143,7 +1143,7 @@ function LanguageTips() {
           </li>
         ))}
       </ol>
-      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+      <p className="text-2xs text-slate-500 dark:text-slate-400">
         Speak another language? Add tips for it in src/core/languageTips.ts on GitHub.
       </p>
     </div>
@@ -1158,7 +1158,7 @@ export const BandToolkit: React.FC<{ profile: StudentProfile | null }> = ({ prof
   return (
     <div className="space-y-6 max-w-5xl mx-auto pb-12">
       <div>
-        <div className="text-xs font-mono font-semibold text-teal-700 dark:text-teal-400 uppercase tracking-wider">Free · Offline · No account needed</div>
+        <div className="text-xs font-mono font-semibold text-teal-700 dark:text-teal-400">Free · Offline · No account needed</div>
         <h1 className="text-2xl font-bold font-serif text-slate-900 dark:text-white mt-1">IELTS Sprint toolkit</h1>
         <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 max-w-2xl">
           Everything on this page runs in your browser and works without an AI key. Your plans, logs and answers stay on this device and are never sent anywhere.
@@ -1175,7 +1175,7 @@ export const BandToolkit: React.FC<{ profile: StudentProfile | null }> = ({ prof
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
               tool === t.id
                 ? 'bg-teal-600 border-teal-600 text-white'
-                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-300'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600'
             }`}
           >
             {t.icon}

@@ -100,7 +100,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
           <div className="flex items-center gap-2.5">
             <button
               onClick={onOpenDaily}
-              className="px-4 py-2.5 bg-slate-900 dark:bg-teal-600 hover:bg-slate-800 dark:hover:bg-teal-500 text-white text-xs font-semibold rounded-xl transition-all cursor-pointer shadow-xs whitespace-nowrap active:scale-[0.98] flex items-center gap-1.5"
+              className="px-4 py-2.5 bg-teal-700 dark:bg-teal-600 hover:bg-teal-800 dark:hover:bg-teal-500 text-white text-xs font-semibold rounded-xl transition-all cursor-pointer shadow-xs whitespace-nowrap flex items-center gap-1.5"
             >
               <span>Today's Mission →</span>
             </button>
@@ -187,7 +187,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
         {overview.moduleWeights && (
           <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Module Study Allocation (Weighted by Diagnostic Gap)
               </span>
               <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">100% Total Syllabus</span>
@@ -258,7 +258,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-3">
-                  <span className="flex items-center justify-center w-7 h-7 rounded-md bg-slate-900 dark:bg-indigo-600 text-white text-xs font-mono font-bold">
+                  <span className="flex items-center justify-center w-7 h-7 rounded-md bg-teal-700 dark:bg-teal-600 text-white text-xs font-mono font-bold">
                     0{phase.phaseNumber}
                   </span>
                   <div>
@@ -278,7 +278,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
 
               {/* Milestones list */}
               <div className="mt-4 space-y-2.5">
-                <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
+                <div className="text-xs font-semibold text-slate-800 dark:text-slate-200">
                   Key Verification Milestones:
                 </div>
                 {phase.keyMilestones.map((m, mIdx) => {
@@ -297,7 +297,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => toggleMilestone(mKey)}
-                        className="mt-0.5 h-4 w-4 rounded text-teal-600 focus:ring-teal-500 cursor-pointer"
+                        className="mt-0.5 h-4 w-4 rounded text-teal-600 dark:text-teal-300 focus:ring-teal-500 cursor-pointer"
                       />
                       <span className="leading-relaxed font-normal">{m}</span>
                     </label>
@@ -311,20 +311,20 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
 
       {/* Strategic Examiner Advice */}
       {strategicAdvice && strategicAdvice.length > 0 && (
-        <div className="bg-slate-900 dark:bg-slate-900/90 text-slate-100 rounded-xl p-6 sm:p-7 border border-slate-800">
+        <div className="bg-teal-50 dark:bg-teal-950 text-slate-800 dark:text-slate-100 rounded-xl p-6 sm:p-7 border border-teal-200 dark:border-teal-800">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-base font-bold font-serif tracking-tight text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-indigo-400" />
+            <h3 className="text-base font-bold font-serif tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-300" />
               Senior IELTS Examiner Strategic Directives
             </h3>
-            <span className="text-xs text-slate-400 font-mono">High-ROI Principles</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">High-ROI Principles</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs leading-relaxed">
             {strategicAdvice.map((tip, idx) => (
-              <div key={idx} className="p-3.5 bg-slate-800/80 rounded-lg border border-slate-700/60">
-                <span className="text-indigo-400 font-mono font-semibold mr-1.5">#{idx + 1}</span>
-                <span className="text-slate-300">{tip}</span>
+              <div key={idx} className="p-3.5 bg-white dark:bg-slate-900 rounded-lg border border-teal-200 dark:border-teal-800">
+                <span className="text-indigo-600 dark:text-indigo-300 font-mono font-semibold mr-1.5">#{idx + 1}</span>
+                <span className="text-slate-700 dark:text-slate-200">{tip}</span>
               </div>
             ))}
           </div>

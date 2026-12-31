@@ -3,39 +3,44 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * IELTS Sprint theme: cobalt blue + coral on cool, ink-tinted neutrals.
+ * Study theme: river blue-green on soft, low-glare neutrals.
+ *
+ * The choices follow the evidence in docs/design-notes.md: dark text on a light
+ * page, larger text, shorter lines, little decoration and little movement.
+ * Strong red and orange are kept for errors and warnings, so they still mean
+ * something when they appear.
  *
  * The app was built with Tailwind's teal (brand) and indigo (accent) classes.
  * Rather than rename hundreds of classes, the theme remaps those two scales:
- *   teal-*   -> cobalt blue (brand: navigation, headings, main actions)
- *   indigo-* -> coral       (accent: highlights, calls to action)
+ *   teal-*   -> river blue-green (brand: navigation, headings, main actions)
+ *   indigo-* -> ink blue         (accent: highlights)
  * New code should use the brand-* and accent-* names, which hold the same values.
- * Coral 600+ is deepened so white text on it stays readable (WCAG AA).
+ * src/core/theme.test.ts checks that the main pairs stay readable (WCAG AA).
  */
 @theme {
-  --color-brand-50: #eef1ff;
-  --color-brand-100: #dfe5ff;
-  --color-brand-200: #c2ccff;
-  --color-brand-300: #9fb2ff;
-  --color-brand-400: #7086f5;
-  --color-brand-500: #4762e6;
-  --color-brand-600: #1d3fd0;
-  --color-brand-700: #1834b0;
-  --color-brand-800: #172c8c;
-  --color-brand-900: #17286e;
-  --color-brand-950: #0f1a45;
+  --color-brand-50: #edf6f7;
+  --color-brand-100: #d6eaec;
+  --color-brand-200: #b0d6da;
+  --color-brand-300: #82bbc2;
+  --color-brand-400: #5fa8b2;
+  --color-brand-500: #347d89;
+  --color-brand-600: #226571;
+  --color-brand-700: #1c535d;
+  --color-brand-800: #1b444c;
+  --color-brand-900: #1a3a41;
+  --color-brand-950: #0d2228;
 
-  --color-accent-50: #fff0ec;
-  --color-accent-100: #ffe0d8;
-  --color-accent-200: #ffc0b1;
-  --color-accent-300: #ff9a84;
-  --color-accent-400: #ff7a5f;
-  --color-accent-500: #ff5a3c;
-  --color-accent-600: #c93a1f;
-  --color-accent-700: #b02e17;
-  --color-accent-800: #8c2614;
-  --color-accent-900: #6e2114;
-  --color-accent-950: #3a0f08;
+  --color-accent-50: #eff3fa;
+  --color-accent-100: #dde5f4;
+  --color-accent-200: #bfcdea;
+  --color-accent-300: #98aeda;
+  --color-accent-400: #8099cf;
+  --color-accent-500: #5272ae;
+  --color-accent-600: #3f5d95;
+  --color-accent-700: #354e7d;
+  --color-accent-800: #2f4367;
+  --color-accent-900: #2a3a57;
+  --color-accent-950: #192338;
 
   --color-teal-50: var(--color-brand-50);
   --color-teal-100: var(--color-brand-100);
@@ -61,40 +66,135 @@
   --color-indigo-900: var(--color-accent-900);
   --color-indigo-950: var(--color-accent-950);
 
-  /* Neutrals with a hint of ink blue, matching IELTS Sprint. */
-  --color-slate-50: #f6f7fc;
-  --color-slate-100: #eceff8;
-  --color-slate-200: #dfe3f2;
-  --color-slate-300: #c5cbe2;
-  --color-slate-400: #8f97b5;
-  --color-slate-500: #646d8c;
-  --color-slate-600: #4a5270;
-  --color-slate-700: #353d5c;
-  --color-slate-800: #2a3360;
-  --color-slate-900: #121a38;
-  --color-slate-950: #0d1226;
+  /* Neutrals with a little of the brand hue, never pure black. */
+  --color-slate-50: #f4f7f6;
+  --color-slate-100: #e9eeee;
+  --color-slate-200: #d9e1e2;
+  --color-slate-300: #bcc8ca;
+  --color-slate-400: #93a2a8;
+  --color-slate-500: #5c6c74;
+  --color-slate-600: #45555d;
+  --color-slate-700: #34434b;
+  --color-slate-800: #26343b;
+  --color-slate-850: #202d34;
+  --color-slate-900: #1a262c;
+  --color-slate-950: #111a1f;
 
-  --font-sans: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Sora', 'Source Sans 3', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* One size up from Tailwind's defaults: most of the app is written in text-xs. */
+  --text-2xs: 0.8125rem;
+  --text-2xs--line-height: 1.5;
+  --text-xs: 0.9375rem;
+  --text-xs--line-height: 1.6;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.35;
+
+  /* One family for English, one for Bangla. Browsers fetch the Bangla file only when Bangla shows. */
+  --font-sans: 'Source Sans 3', 'Noto Sans Bengali', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: var(--font-sans);
+  --font-mono: var(--font-sans);
+
+  /* Edges come from borders; shadows only lift menus and dialogs. */
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 1px 2px rgb(17 26 31 / 0.04);
+  --shadow-sm: 0 1px 3px rgb(17 26 31 / 0.06);
+
+  --default-transition-duration: 180ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Warm page: the same app on a paper-like background. */
+[data-theme="warm"] {
+  --color-white: #fffaf3;
+  --color-slate-50: #fbf1e4;
+  --color-slate-100: #f4e8d8;
+  --color-slate-200: #e8d9c5;
+  --color-slate-300: #d2c0a8;
+  --color-slate-500: #6b6154;
+  --color-slate-600: #544b40;
+  --color-slate-700: #40382f;
+  --color-slate-800: #322c25;
+  --color-slate-900: #241f1a;
+}
+
+/* Text size chosen in "Reading comfort". Sizes are in rem, so everything follows. */
+[data-text-size="large"] {
+  font-size: 112.5%;
+}
+[data-text-size="larger"] {
+  font-size: 125%;
 }
 
 @layer base {
   html {
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
   body {
     font-family: var(--font-sans);
   }
-  .font-serif {
-    font-family: var(--font-serif);
-    letter-spacing: -0.01em;
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  /* About 70 letters a line. A max-w-* class on the element still wins. */
+  :where(p, ul.list-disc > li, ol.list-decimal > li) {
+    max-width: 70ch;
+  }
+  :where(.text-center) :where(p),
+  :where(p.text-center) {
+    margin-inline: auto;
+  }
+  /* Bangla letters hang from a top line and stack below it, so they need more room. */
+  :lang(bn) {
+    line-height: 1.85;
+    letter-spacing: normal;
   }
   .font-mono {
-    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+  textarea {
+    line-height: 1.7;
+  }
+  /* Fingers need bigger targets than a mouse does. */
+  @media (pointer: coarse) {
+    button,
+    select,
+    summary,
+    input:not([type='checkbox'], [type='radio'], [type='range']) {
+      min-height: 2.75rem;
+    }
+  }
+}
+
+/* One quiet fade when something opens. Nothing moves, bounces or repeats. */
+@utility animate-in {
+  animation: appear 180ms ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

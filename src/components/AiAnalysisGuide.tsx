@@ -127,14 +127,14 @@ export const AiAnalysisGuide: React.FC = () => {
         </div>
 
         {/* Executive Summary Callout */}
-        <div className="mt-8 p-5 rounded-2xl bg-slate-900 dark:bg-slate-950 border border-slate-800 text-slate-100 text-xs leading-relaxed space-y-2">
-          <div className="font-bold text-white text-sm font-serif">
+        <div className="mt-8 p-5 rounded-2xl bg-teal-50 dark:bg-teal-950 border border-teal-200 dark:border-teal-800 text-slate-800 dark:text-slate-100 text-xs leading-relaxed space-y-2">
+          <div className="font-bold text-slate-900 dark:text-white text-sm font-serif">
             Executive Summary for the IELTS Student:
           </div>
-          <p className="text-slate-300">
+          <p className="text-slate-700 dark:text-slate-200">
             <strong>The best fit for an AI-powered tool is the Daily Schedule Dynamic Adaptation coupled with the Writing/Speaking Rubric Evaluator.</strong>
           </p>
-          <p className="text-slate-300">
+          <p className="text-slate-700 dark:text-slate-200">
             A static study guide cannot know if you woke up with a headache, worked late, or only have 40 minutes on a train. By asking <em>"when are you available today?"</em>, AI dynamically matches your available energy with high-ROI micro-drills that keep you on track to your target band without ever giving up.
           </p>
         </div>

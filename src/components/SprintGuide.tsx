@@ -133,7 +133,7 @@ function Annotated({ paragraphs }: { paragraphs: AnnotatedParagraph[] }) {
 
 function SourceTag({ source }: { source: string }) {
   return (
-    <span className="ml-1 inline-block whitespace-nowrap rounded-full bg-brand-50 dark:bg-brand-950 px-2 py-0.5 text-[11px] font-bold text-brand-700 dark:text-brand-300">
+    <span className="ml-1 inline-block whitespace-nowrap rounded-full bg-brand-50 dark:bg-brand-950 px-2 py-0.5 text-2xs font-bold text-brand-700 dark:text-brand-300">
       {source}
     </span>
   );
@@ -357,8 +357,8 @@ function WritingSection() {
               <div key={d.group} className="grid grid-cols-[4rem_minmax(0,1fr)] items-center gap-3 text-sm">
                 <span className="text-slate-700 dark:text-slate-300">{d.group}</span>
                 <div className="space-y-1">
-                  <div className="h-4 rounded bg-brand-300 text-[11px] font-bold text-brand-950 text-right pr-1.5 min-w-8" style={{ width: `${(d.a / max) * 100}%` }}>{d.a}</div>
-                  <div className="h-4 rounded bg-brand-600 text-[11px] font-bold text-white text-right pr-1.5 min-w-8" style={{ width: `${(d.b / max) * 100}%` }}>{d.b}</div>
+                  <div className="h-4 rounded bg-brand-300 text-2xs font-bold text-brand-950 text-right pr-1.5 min-w-8" style={{ width: `${(d.a / max) * 100}%` }}>{d.a}</div>
+                  <div className="h-4 rounded bg-brand-600 text-2xs font-bold text-white text-right pr-1.5 min-w-8" style={{ width: `${(d.b / max) * 100}%` }}>{d.b}</div>
                 </div>
               </div>
             ))}
@@ -701,7 +701,7 @@ function PracticeTimer() {
           <label htmlFor="sprint-timer-mode" className="block text-xs font-semibold text-brand-100 mb-1">What are you practising?</label>
           <select
             id="sprint-timer-mode"
-            className="w-full min-h-11 px-3 py-2 rounded-lg text-sm text-slate-900 bg-white"
+            className="w-full min-h-11 px-3 py-2 rounded-lg text-sm text-slate-900 dark:text-white bg-white dark:bg-slate-900"
             value={mode}
             onChange={(e) => {
               const m = e.target.value as TimerMode;
@@ -715,12 +715,12 @@ function PracticeTimer() {
           </select>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={next} className="inline-flex items-center gap-1.5 min-h-11 px-4 rounded-full border border-white/40 bg-white/10 hover:bg-white/20 text-sm font-semibold cursor-pointer">New question</button>
+          <button type="button" onClick={next} className="inline-flex items-center gap-1.5 min-h-11 px-4 rounded-full border border-white/40 bg-white/10 dark:bg-slate-900/10 hover:bg-white/20 dark:hover:bg-slate-900/20 text-sm font-semibold cursor-pointer">New question</button>
           <button type="button" onClick={() => (left === 0 ? (reset(), setRunning(true)) : setRunning((r) => !r))} className="inline-flex items-center gap-1.5 min-h-11 px-5 rounded-full bg-accent-500 hover:bg-accent-600 text-sm font-semibold cursor-pointer">
             {running ? <Square className="w-4 h-4" /> : <Play className="w-4 h-4" />}
             {running ? 'Pause' : 'Start'}
           </button>
-          <button type="button" onClick={() => reset()} className="inline-flex items-center gap-1.5 min-h-11 px-4 rounded-full border border-white/40 bg-white/10 hover:bg-white/20 text-sm font-semibold cursor-pointer">
+          <button type="button" onClick={() => reset()} className="inline-flex items-center gap-1.5 min-h-11 px-4 rounded-full border border-white/40 bg-white/10 dark:bg-slate-900/10 hover:bg-white/20 dark:hover:bg-slate-900/20 text-sm font-semibold cursor-pointer">
             <RotateCcw className="w-4 h-4" /> Reset
           </button>
         </div>
@@ -731,11 +731,11 @@ function PracticeTimer() {
             {left === 0 && !running ? 'Time is up' : running ? `${steps[step][0]}${steps.length > 1 ? ` (step ${step + 1} of ${steps.length})` : ''}` : 'Ready'}
           </div>
           <div className="font-mono text-6xl font-bold my-2">{mm}:{ss}</div>
-          <div className="h-2 rounded bg-white/20 overflow-hidden">
+          <div className="h-2 rounded bg-white/20 dark:bg-slate-900/20 overflow-hidden">
             <div className="h-full bg-accent-400" style={{ width: `${100 - (left / total) * 100}%` }} />
           </div>
         </div>
-        <div className="rounded-xl bg-white text-slate-900 p-4 space-y-2 text-sm">
+        <div className="rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-4 space-y-2 text-sm">
           {mode === 'speaking' && (
             <>
               <p className="font-bold">{cue.title}</p>
@@ -748,13 +748,13 @@ function PracticeTimer() {
             <>
               <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-brand-600 text-white">{essay.type}</span>
               <p>{essay.text}</p>
-              <p className="text-xs text-slate-500">Write at least 250 words. Plan for 5 minutes first. Paste it into the Writing Lab to check it.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Write at least 250 words. Plan for 5 minutes first. Paste it into the Writing Lab to check it.</p>
             </>
           )}
           {mode === 'task1' && (
             <>
               <p>{t1}</p>
-              <p className="text-xs text-slate-500">Find a chart like this in a practice test. Write at least 150 words with a clear overview.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Find a chart like this in a practice test. Write at least 150 words with a clear overview.</p>
             </>
           )}
           {mode === 'reading' && <p>Time one passage from the official free practice tests (see Sources), or the practice passage below.</p>}
@@ -1223,7 +1223,7 @@ export const SprintGuide: React.FC = () => {
             onClick={() => setSection(s.id)}
             className={`inline-flex items-center gap-1.5 min-h-11 px-4 rounded-full text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
               section === s.id
-                ? 'bg-slate-900 dark:bg-brand-600 text-white'
+                ? 'bg-brand-700 dark:bg-brand-600 text-white'
                 : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >

@@ -55,7 +55,7 @@ export const ExpertStrategiesSection: React.FC = () => {
               onClick={() => setSelectedModule(mod)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 selectedModule === mod
-                  ? 'bg-slate-900 dark:bg-teal-600 text-white shadow-2xs'
+                  ? 'bg-teal-700 dark:bg-teal-600 text-white shadow-2xs'
                   : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300'
               }`}
             >
@@ -97,7 +97,7 @@ export const ExpertStrategiesSection: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    <span className="px-2 py-0.5 rounded text-2xs font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                       {strat.module}
                     </span>
                     <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
@@ -109,7 +109,7 @@ export const ExpertStrategiesSection: React.FC = () => {
                   </h3>
                 </div>
 
-                <span className="text-slate-400 font-mono text-sm shrink-0 mt-1">
+                <span className="text-slate-500 dark:text-slate-400 font-mono text-sm shrink-0 mt-1">
                   {isExpanded ? '▲' : '▼'}
                 </span>
               </button>
@@ -141,33 +141,33 @@ export const ExpertStrategiesSection: React.FC = () => {
                   </div>
 
                   {/* Concrete Before vs After Transformation */}
-                  <div className="p-4 bg-slate-900 dark:bg-slate-950 text-slate-100 rounded-xl space-y-3 border border-slate-800">
-                    <div className="font-bold text-white uppercase tracking-wider text-[11px] font-mono">
+                  <div className="p-4 bg-teal-50 dark:bg-teal-950 text-slate-800 dark:text-slate-100 rounded-xl space-y-3 border border-teal-200 dark:border-teal-800">
+                    <div className="font-bold text-slate-900 dark:text-white text-2xs font-mono">
                       Concrete Examiner Before & After Case Study:
                     </div>
 
                     <div className="space-y-2">
-                      <div className="p-2.5 bg-slate-800 dark:bg-slate-900 rounded-lg border border-rose-500/30">
-                        <span className="text-rose-400 font-mono font-bold block mb-0.5">
+                      <div className="p-2.5 bg-white dark:bg-slate-900 rounded-lg border border-rose-200 dark:border-rose-900">
+                        <span className="text-rose-700 dark:text-rose-300 font-mono font-bold block mb-0.5">
                           Band 5.5 / 6.0 Attempt (Weak / Penalized):
                         </span>
-                        <p className="text-slate-300 font-mono text-[11px] leading-relaxed">
+                        <p className="text-slate-700 dark:text-slate-200 font-mono text-2xs leading-relaxed">
                           "{strat.concreteExample.poor}"
                         </p>
                       </div>
 
-                      <div className="p-2.5 bg-slate-800 dark:bg-slate-900 rounded-lg border border-emerald-500/30">
-                        <span className="text-emerald-400 font-mono font-bold block mb-0.5">
+                      <div className="p-2.5 bg-white dark:bg-slate-900 rounded-lg border border-emerald-200 dark:border-emerald-900">
+                        <span className="text-emerald-700 dark:text-emerald-300 font-mono font-bold block mb-0.5">
                           Band 8.0+ Benchmark (Examiner-Approved):
                         </span>
-                        <p className="text-emerald-200 font-mono text-[11px] leading-relaxed">
+                        <p className="text-emerald-200 font-mono text-2xs leading-relaxed">
                           "{strat.concreteExample.band8}"
                         </p>
                       </div>
                     </div>
 
-                    <div className="text-[11px] text-slate-400 pt-1 border-t border-slate-800">
-                      <strong className="text-slate-300">Why this works:</strong> {strat.concreteExample.explanation}
+                    <div className="text-2xs text-slate-500 dark:text-slate-400 pt-1 border-t border-teal-200 dark:border-teal-800">
+                      <strong className="text-slate-700 dark:text-slate-200">Why this works:</strong> {strat.concreteExample.explanation}
                     </div>
                   </div>
                 </div>
@@ -177,7 +177,7 @@ export const ExpertStrategiesSection: React.FC = () => {
         })}
 
         {filteredStrategies.length === 0 && (
-          <div className="p-8 text-center text-xs text-slate-500 bg-slate-50 rounded-xl">
+          <div className="p-8 text-center text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 rounded-xl">
             No strategies match your search criteria. Try a different keyword or reset module filters.
           </div>
         )}

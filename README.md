@@ -28,9 +28,9 @@ Most students preparing for IELTS hit the same problems:
 | "Why do I keep losing marks on small things?" | **Tips for Bangla speakers:** articles, plurals after numbers, he/she mix-ups, dropped "is/are", v/bh and z/j sounds, each with a fix and a short practice. More languages welcome. |
 | "I need the best tips and templates in one place." | **Sprint Guide:** 60 tips from British Council, IDP and examiner advice, band 7 Writing frames with annotated model answers, Speaking phrase banks and models, traps for each skill, a 12-day countdown, a test-day checklist and what's new in IELTS. |
 | "I want quick practice with instant answers." | **Practice zone:** test-timed Speaking and Writing timer with fresh questions, read-aloud Listening drills (numbers, phone numbers, spelled names, dates, prices, a Part 1 form), a Reading passage, a True/False/Not Given quiz and spot-the-mistake. |
-| "I need feedback but cannot afford a tutor." | **Optional AI feedback** with your own Gemini key: personalised plans, daily schedules and essay feedback. Without a key, honest rule-based fallbacks are used. |
+| "I need feedback but cannot afford a tutor." | **AI comments on your essay with your own key** (optional, 18 or older): sign in with OpenRouter in the Writing Lab and use one of its free models. It quotes your own sentences and never gives a band. If you run your own copy, you can also set a Gemini key on the server for plans and feedback. Everything else works without any key. |
 
-Everything in the toolkit runs on your device. Your plans, logs and answers are never uploaded unless you turn on AI feedback or cloud backup. The page loads its fonts from Google Fonts, so Google sees that the page was opened.
+Everything in the toolkit runs on your device. Your plans, logs and answers are never uploaded unless you turn on AI feedback or cloud backup. If you ask for AI comments with your own key, your essay and question go from your browser straight to OpenRouter; the makers of this app never see them or your key, and the key is forgotten when you reload or close the page. The page loads its fonts from Google Fonts, so Google sees that the page was opened.
 
 ## The IELTS Sprint (open the app, then the **IELTS Sprint** tab)
 
@@ -56,7 +56,7 @@ Everything a student needs for the last few weeks before the test, on one screen
 - **Speaking Lab:** timed long-turn practice with follow-up questions.
 - **Weakness tracker, streaks and daily practice drops** to keep a habit going.
 - **Optional cloud backup** with your own Firebase project.
-- Cobalt and coral theme from IELTS Sprint, dark mode, works on phones.
+- **Reading comfort:** light, warm or dark page and three text sizes, larger type, short lines and very little movement. The reasons and sources are in [docs/design-notes.md](docs/design-notes.md). Works on phones.
 
 ## Quick start
 

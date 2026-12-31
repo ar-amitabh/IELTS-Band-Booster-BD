@@ -30,7 +30,7 @@ export const WeeklyMomentumCard: React.FC<WeeklyMomentumCardProps> = ({ onStartS
     <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4 transition-colors">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
         <div>
-          <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="text-2xs font-mono font-semibold text-slate-500 dark:text-slate-400">
             Weekly Momentum · Pressure-Free Consistency
           </div>
           <h3 className="text-sm font-bold font-serif text-slate-900 dark:text-white mt-0.5">

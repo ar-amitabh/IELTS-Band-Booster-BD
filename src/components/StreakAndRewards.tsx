@@ -144,12 +144,12 @@ export const StreakAndRewards: React.FC<StreakAndRewardsProps> = ({
               </h3>
 
               {streakData.todayCompleted ? (
-                <span className="text-[11px] font-semibold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-md flex items-center gap-1">
+                <span className="text-2xs font-semibold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-md flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" />
                   Done today
                 </span>
               ) : (
-                <span className="text-[11px] font-semibold text-teal-700 dark:text-teal-400 bg-teal-50/70 dark:bg-teal-950/40 border border-teal-200/60 dark:border-teal-800 px-2 py-0.5 rounded-md flex items-center gap-1">
+                <span className="text-2xs font-semibold text-teal-700 dark:text-teal-400 bg-teal-50/70 dark:bg-teal-950/40 border border-teal-200/60 dark:border-teal-800 px-2 py-0.5 rounded-md flex items-center gap-1">
                   🌿 Let's get back on track
                 </span>
               )}
@@ -171,7 +171,7 @@ export const StreakAndRewards: React.FC<StreakAndRewardsProps> = ({
           {!streakData.todayCompleted ? (
             <button
               onClick={handleCheckInToday}
-              className="w-full sm:w-auto px-4 py-2 bg-slate-900 dark:bg-teal-600 hover:bg-slate-800 dark:hover:bg-teal-500 text-white text-xs font-semibold rounded-xl shadow-xs transition-transform active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
+              className="w-full sm:w-auto px-4 py-2 bg-teal-700 dark:bg-teal-600 hover:bg-teal-800 dark:hover:bg-teal-500 text-white text-xs font-semibold rounded-xl shadow-xs transition-transform cursor-pointer flex items-center justify-center gap-1.5"
             >
               <span>+50 XP Check-In</span>
             </button>
@@ -229,7 +229,7 @@ export const StreakAndRewards: React.FC<StreakAndRewardsProps> = ({
             {pastSevenDays.map((day, idx) => (
               <div key={idx} className="flex flex-col items-center gap-1 flex-1">
                 <div
-                  className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-mono font-bold border transition-colors ${
+                  className={`w-7 h-7 rounded-full flex items-center justify-center text-2xs font-mono font-bold border transition-colors ${
                     day.isCompleted
                       ? 'bg-teal-600 border-teal-600 text-white shadow-2xs'
                       : day.isToday
@@ -240,7 +240,7 @@ export const StreakAndRewards: React.FC<StreakAndRewardsProps> = ({
                 >
                   {day.isCompleted ? '✓' : day.isToday ? '▶' : '·'}
                 </div>
-                <span className={`text-[10px] font-mono ${day.isToday ? 'font-bold text-teal-800 dark:text-teal-300' : 'text-slate-600 dark:text-slate-400'}`}>
+                <span className={`text-2xs font-mono ${day.isToday ? 'font-bold text-teal-800 dark:text-teal-300' : 'text-slate-600 dark:text-slate-400'}`}>
                   {day.name}
                 </span>
               </div>
@@ -275,7 +275,7 @@ export const StreakAndRewards: React.FC<StreakAndRewardsProps> = ({
                 <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
                   {badge.title}
                 </div>
-                <span className={`inline-block mt-0.5 text-[10px] font-mono font-bold ${isUnlocked ? 'text-teal-700 dark:text-teal-300' : 'text-slate-500 dark:text-slate-400'}`}>
+                <span className={`inline-block mt-0.5 text-2xs font-mono font-bold ${isUnlocked ? 'text-teal-700 dark:text-teal-300' : 'text-slate-500 dark:text-slate-400'}`}>
                   {isUnlocked ? '✓ Unlocked' : 'Locked'}
                 </span>
               </div>
@@ -294,12 +294,12 @@ export const StreakAndRewards: React.FC<StreakAndRewardsProps> = ({
 
       {/* Gentle Celebration Modal */}
       {showCelebration && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 animate-in">
           <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-teal-200 dark:border-teal-800 max-w-xs w-full p-5 text-center space-y-4">
             <div className="text-4xl">✨ 🎯 🌿</div>
 
             <div className="space-y-1">
-              <span className="text-[11px] font-mono uppercase font-bold text-teal-700 dark:text-teal-400">
+              <span className="text-2xs font-mono font-bold text-teal-700 dark:text-teal-400">
                 +50 XP Claimed!
               </span>
               <h4 className="text-base font-bold font-serif text-slate-900 dark:text-white">
@@ -312,7 +312,7 @@ export const StreakAndRewards: React.FC<StreakAndRewardsProps> = ({
 
             <button
               onClick={() => setShowCelebration(false)}
-              className="w-full py-2 bg-slate-900 dark:bg-teal-600 hover:bg-slate-800 dark:hover:bg-teal-500 text-white text-xs font-semibold rounded-xl cursor-pointer"
+              className="w-full py-2 bg-teal-700 dark:bg-teal-600 hover:bg-teal-800 dark:hover:bg-teal-500 text-white text-xs font-semibold rounded-xl cursor-pointer"
             >
               Continue 🚀
             </button>

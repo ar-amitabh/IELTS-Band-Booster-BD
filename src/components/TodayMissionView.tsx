@@ -148,7 +148,7 @@ export const TodayMissionView: React.FC<TodayMissionViewProps> = ({
     <div className="max-w-4xl mx-auto space-y-7 pb-16 transition-colors">
       {/* Subtle Toast Feedback */}
       {completionToast && (
-        <div className="fixed bottom-6 right-6 z-50 p-4 bg-teal-900 text-white rounded-xl shadow-lg border border-teal-700 text-xs flex items-center gap-2.5 animate-in fade-in slide-in-from-bottom-2">
+        <div className="fixed bottom-6 right-6 z-50 p-4 bg-teal-900 text-white rounded-xl shadow-lg border border-teal-700 text-xs flex items-center gap-2.5 animate-in">
           <CheckCircle2 className="w-4 h-4 text-teal-300" />
           <span>{completionToast}</span>
         </div>
@@ -236,7 +236,7 @@ export const TodayMissionView: React.FC<TodayMissionViewProps> = ({
           </div>
           <div className="w-full bg-slate-200 dark:bg-slate-700 h-2.5 rounded-full overflow-hidden">
             <div
-              className="bg-gradient-to-r from-teal-500 to-sky-500 h-full transition-all duration-500 rounded-full"
+              className="bg-teal-600 dark:bg-teal-400 h-full transition-all duration-500 rounded-full"
               style={{ width: `${stats.percent}%` }}
             />
           </div>
@@ -262,7 +262,7 @@ export const TodayMissionView: React.FC<TodayMissionViewProps> = ({
           ) : nextTask ? (
             <button
               onClick={handlePrimaryStart}
-              className="w-full py-4 px-6 bg-slate-900 dark:bg-teal-600 hover:bg-slate-800 dark:hover:bg-teal-500 text-white font-semibold rounded-xl text-sm transition-all shadow-sm hover:shadow-md cursor-pointer flex items-center justify-center gap-3 active:scale-[0.99]"
+              className="w-full py-4 px-6 bg-teal-700 dark:bg-teal-600 hover:bg-teal-800 dark:hover:bg-teal-500 text-white font-semibold rounded-xl text-sm transition-all shadow-sm hover:shadow-md cursor-pointer flex items-center justify-center gap-3"
             >
               <Play className="w-4 h-4 fill-white" />
               <span>
@@ -318,7 +318,7 @@ export const TodayMissionView: React.FC<TodayMissionViewProps> = ({
         </div>
 
         {loading ? (
-          <div className="p-8 text-center text-xs text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <div className="p-8 text-center text-xs text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
             Calibrating your prioritized tasks...
           </div>
         ) : (
@@ -359,13 +359,13 @@ export const TodayMissionView: React.FC<TodayMissionViewProps> = ({
                         {/* Clean unboxed metadata (Zero-Pill Discipline) */}
                         <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
                           <span className="font-mono text-teal-700 dark:text-teal-400 font-bold">{task.durationMinutes} min</span>
-                          <span aria-hidden="true" className="text-slate-400">·</span>
+                          <span aria-hidden="true" className="text-slate-500 dark:text-slate-400">·</span>
                           <span className="text-slate-900 dark:text-white font-bold">{task.module}</span>
-                          <span aria-hidden="true" className="text-slate-400">·</span>
+                          <span aria-hidden="true" className="text-slate-500 dark:text-slate-400">·</span>
                           <span className="text-slate-600 dark:text-slate-300 capitalize">{task.type.replace('_', ' ')}</span>
                           {isInProgress && (
                             <>
-                              <span aria-hidden="true" className="text-slate-400">·</span>
+                              <span aria-hidden="true" className="text-slate-500 dark:text-slate-400">·</span>
                               <span className="text-sky-700 dark:text-sky-300 font-bold">In Progress</span>
                             </>
                           )}

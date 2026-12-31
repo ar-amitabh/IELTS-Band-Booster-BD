@@ -1,10 +1,12 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { postApi } from '../lib/api';
 import { SAMPLE_WRITING_PROMPTS, WritingPrompt } from '../data/samplePrompts';
 import { WritingEvaluation, StudentProfile } from '../types/ielts';
 import { useWeaknessTracker } from '../hooks/useWeaknessTracker';
 import { useTaskState } from '../hooks/useTaskState';
 import { analyzeWriting, countWords } from '../core';
+import { getWritingDraft, setWritingDraft } from '../lib/writingDraft';
+import { StudentKeyPanel } from './StudentKeyPanel';
 
 interface WritingEvaluatorProps {
   profile: StudentProfile;
@@ -13,16 +15,35 @@ interface WritingEvaluatorProps {
 export const WritingEvaluator: React.FC<WritingEvaluatorProps> = ({ profile }) => {
   const { logWritingEvaluation } = useWeaknessTracker();
   const { completeModuleTaskByActivity } = useTaskState();
-  const [selectedPrompt, setSelectedPrompt] = useState<WritingPrompt>(SAMPLE_WRITING_PROMPTS[0]);
-  const [isCustomPrompt, setIsCustomPrompt] = useState<boolean>(false);
-  const [customPromptText, setCustomPromptText] = useState<string>('');
-  const [essayText, setEssayText] = useState<string>('');
+  const [selectedPrompt, setSelectedPrompt] = useState<WritingPrompt>(
+    () => SAMPLE_WRITING_PROMPTS.find(p => p.id === getWritingDraft()?.promptId) ?? SAMPLE_WRITING_PROMPTS[0]
+  );
+  const [isCustomPrompt, setIsCustomPrompt] = useState<boolean>(() => getWritingDraft()?.isCustomPrompt ?? false);
+  const [customPromptText, setCustomPromptText] = useState<string>(() => getWritingDraft()?.customPrompt ?? '');
+  const [essayText, setEssayText] = useState<string>(() => getWritingDraft()?.essay ?? '');
   const [loading, setLoading] = useState<boolean>(false);
   const [evaluation, setEvaluation] = useState<WritingEvaluation | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [evaluationSource, setEvaluationSource] = useState<'ai' | 'algorithmic' | null>(null);
   const [weaknessLoggedAlert, setWeaknessLoggedAlert] = useState<boolean>(false);
   const [taskVerifiedAlert, setTaskVerifiedAlert] = useState<boolean>(false);
+
+  // Keep the essay when the student opens another tab of the app and comes back.
+  useEffect(() => {
+    setWritingDraft({ essay: essayText, promptId: selectedPrompt.id, isCustomPrompt, customPrompt: customPromptText });
+  }, [essayText, selectedPrompt.id, isCustomPrompt, customPromptText]);
+
+  // Mark today's Writing task as done, based on an essay that was really submitted.
+  const completeWritingTask = () => {
+    const autoCompleted = completeModuleTaskByActivity(
+      'Writing',
+      isCustomPrompt ? 'Custom Writing Submission' : selectedPrompt.title
+    );
+    if (autoCompleted) {
+      setTaskVerifiedAlert(true);
+      setTimeout(() => setTaskVerifiedAlert(false), 4500);
+    }
+  };
 
   const wordCount = countWords(essayText);
   const autoChecks = useMemo(() => analyzeWriting(essayText, selectedPrompt.type), [essayText, selectedPrompt.type]);
@@ -47,15 +68,7 @@ export const WritingEvaluator: React.FC<WritingEvaluatorProps> = ({ profile }) =
         setEvaluation(data.evaluation);
         setEvaluationSource(data.source === 'ai' ? 'ai' : 'algorithmic');
 
-        // Auto-verify today's Writing task as Completed based on actual submission
-        const autoCompleted = completeModuleTaskByActivity(
-          'Writing',
-          isCustomPrompt ? 'Custom Writing Submission' : selectedPrompt.title
-        );
-        if (autoCompleted) {
-          setTaskVerifiedAlert(true);
-          setTimeout(() => setTaskVerifiedAlert(false), 4500);
-        }
+        completeWritingTask();
 
         // Automatically analyze submission data and log weaknesses to WeaknessTracker
         logWritingEvaluation(
@@ -79,11 +92,11 @@ export const WritingEvaluator: React.FC<WritingEvaluatorProps> = ({ profile }) =
       {/* Header card */}
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xs">
         {taskVerifiedAlert && (
-          <div className="mb-4 p-3.5 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 text-xs text-teal-950 dark:text-teal-200 flex items-center justify-between animate-in fade-in">
+          <div className="mb-4 p-3.5 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 text-xs text-teal-950 dark:text-teal-200 flex items-center justify-between animate-in">
             <span className="font-semibold">
               ✓ Activity Verified: Today's scheduled Writing task has been automatically marked as Completed!
             </span>
-            <span className="text-[10px] font-mono text-teal-700 dark:text-teal-400">
+            <span className="text-2xs font-mono text-teal-700 dark:text-teal-400">
               Momentum Logged
             </span>
           </div>
@@ -110,7 +123,7 @@ export const WritingEvaluator: React.FC<WritingEvaluatorProps> = ({ profile }) =
         {/* Prompt Selector */}
         <div className="mt-6 space-y-4">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
               Choose Practice Prompt
             </label>
             <button
@@ -133,7 +146,7 @@ export const WritingEvaluator: React.FC<WritingEvaluatorProps> = ({ profile }) =
                       : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800/80'
                   }`}
                 >
-                  <div className="text-xs font-mono font-bold uppercase text-teal-800 dark:text-teal-300">
+                  <div className="text-xs font-mono font-bold text-teal-800 dark:text-teal-300">
                     {p.type.toUpperCase()} · {p.topic}
                   </div>
                   <div className="text-xs font-bold text-slate-900 dark:text-white mt-1 line-clamp-2">
@@ -174,7 +187,7 @@ export const WritingEvaluator: React.FC<WritingEvaluatorProps> = ({ profile }) =
         {/* Essay Input Area */}
         <div className="mt-6 space-y-3">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
               Your Written Response
             </label>
             <div className="text-xs font-mono">
@@ -206,7 +219,7 @@ export const WritingEvaluator: React.FC<WritingEvaluatorProps> = ({ profile }) =
                   <li key={i}>{note}</li>
                 ))}
               </ul>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-2xs text-slate-500 dark:text-slate-400">
                 Automatic checks run on your device and only count what a program can count reliably.
               </p>
             </div>
@@ -225,7 +238,7 @@ export const WritingEvaluator: React.FC<WritingEvaluatorProps> = ({ profile }) =
             <button
               onClick={handleEvaluate}
               disabled={loading || wordCount < 30}
-              className="w-full sm:w-auto px-6 py-2.5 bg-slate-900 dark:bg-teal-600 hover:bg-slate-800 dark:hover:bg-teal-500 text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer shadow-xs disabled:opacity-50 active:scale-[0.98]"
+              className="w-full sm:w-auto px-6 py-2.5 bg-teal-700 dark:bg-teal-600 hover:bg-teal-800 dark:hover:bg-teal-500 text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer shadow-xs disabled:opacity-50"
             >
               {loading ? 'Checking your answer...' : 'Get feedback →'}
             </button>
@@ -237,12 +250,12 @@ export const WritingEvaluator: React.FC<WritingEvaluatorProps> = ({ profile }) =
       {evaluation && (
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
           {weaknessLoggedAlert && (
-            <div className="p-3.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl text-xs text-emerald-950 dark:text-emerald-200 flex items-center justify-between animate-in fade-in">
+            <div className="p-3.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl text-xs text-emerald-950 dark:text-emerald-200 flex items-center justify-between animate-in">
               <span className="flex items-center gap-2">
                 <span>🎯</span>
                 <span><strong>Weakness Tracker Updated:</strong> Errors in Task Response and Cohesion have been logged to calibrate your future study plan.</span>
               </span>
-              <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-300 bg-white dark:bg-slate-800 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-700">
+              <span className="font-mono text-2xs text-emerald-700 dark:text-emerald-300 bg-white dark:bg-slate-800 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-700">
                 Auto-Synced
               </span>
             </div>
@@ -274,7 +287,7 @@ export const WritingEvaluator: React.FC<WritingEvaluatorProps> = ({ profile }) =
           <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
             {evaluationSource === 'ai'
               ? 'These bands are an AI estimate to guide practice. Only a certified examiner can give an official score.'
-              : 'No AI key is set up, so this is a rough estimate from length and simple patterns. Use the self-check in the Toolkit tab for a fairer picture.'}
+              : 'No AI read this essay, so this is a rough estimate from length and simple patterns. Use the self-check in the Toolkit tab for a fairer picture.'}
           </p>
 
           {/* 4 Descriptors Grid */}
@@ -358,9 +371,9 @@ export const WritingEvaluator: React.FC<WritingEvaluatorProps> = ({ profile }) =
 
           {/* Action Steps */}
           {evaluation.priorityNextSteps && (
-            <div className="p-5 rounded-xl bg-slate-900 dark:bg-slate-950 border border-slate-800 text-slate-100 text-xs">
-              <div className="font-bold text-white mb-2 text-sm">Priority Action Steps to Reach Your Target Band:</div>
-              <ul className="space-y-1.5 list-disc list-inside text-slate-300">
+            <div className="p-5 rounded-xl bg-teal-50 dark:bg-teal-950 border border-teal-200 dark:border-teal-800 text-slate-800 dark:text-slate-100 text-xs">
+              <div className="font-bold text-slate-900 dark:text-white mb-2 text-sm">Priority Action Steps to Reach Your Target Band:</div>
+              <ul className="space-y-1.5 list-disc list-inside text-slate-700 dark:text-slate-200">
                 {evaluation.priorityNextSteps.map((step, idx) => (
                   <li key={idx} className="leading-relaxed">{step}</li>
                 ))}
@@ -369,6 +382,13 @@ export const WritingEvaluator: React.FC<WritingEvaluatorProps> = ({ profile }) =
           )}
         </div>
       )}
+
+      <StudentKeyPanel
+        task={selectedPrompt.type}
+        question={isCustomPrompt ? customPromptText : selectedPrompt.promptText}
+        essay={essayText}
+        onFeedback={completeWritingTask}
+      />
     </div>
   );
 };

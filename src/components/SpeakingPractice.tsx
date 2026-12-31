@@ -66,11 +66,11 @@ export const SpeakingPractice: React.FC<SpeakingPracticeProps> = ({ profile }) =
       {/* Header */}
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xs">
         {taskVerifiedAlert && (
-          <div className="mb-4 p-3.5 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 text-xs text-teal-950 dark:text-teal-200 flex items-center justify-between animate-in fade-in">
+          <div className="mb-4 p-3.5 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 text-xs text-teal-950 dark:text-teal-200 flex items-center justify-between animate-in">
             <span className="font-semibold">
               ✓ Activity Verified: Today's scheduled Speaking task has been automatically marked as Completed!
             </span>
-            <span className="text-[10px] font-mono text-teal-700 dark:text-teal-400">
+            <span className="text-2xs font-mono text-teal-700 dark:text-teal-400">
               Momentum Logged
             </span>
           </div>
@@ -93,7 +93,7 @@ export const SpeakingPractice: React.FC<SpeakingPracticeProps> = ({ profile }) =
 
         {/* Cue Card Selection */}
         <div className="mt-6 space-y-4">
-          <label className="text-xs font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider block">
+          <label className="text-xs font-semibold text-slate-800 dark:text-slate-200 block">
             Select Speaking Topic Cue Card
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -110,7 +110,7 @@ export const SpeakingPractice: React.FC<SpeakingPracticeProps> = ({ profile }) =
                     : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800/80'
                 }`}
               >
-                <div className="text-xs font-mono uppercase text-teal-800 dark:text-teal-300 font-bold">
+                <div className="text-xs font-mono text-teal-800 dark:text-teal-300 font-bold">
                   {card.topic}
                 </div>
                 <div className="text-sm font-bold text-slate-900 dark:text-white mt-1">
@@ -123,7 +123,7 @@ export const SpeakingPractice: React.FC<SpeakingPracticeProps> = ({ profile }) =
           {/* Cue Card Content */}
           <div className="p-6 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 mt-4 space-y-4 shadow-2xs">
             <div>
-              <span className="text-xs font-mono uppercase text-teal-800 dark:text-teal-300 font-bold block mb-1">
+              <span className="text-xs font-mono text-teal-800 dark:text-teal-300 font-bold block mb-1">
                 Candidate Task Card:
               </span>
               <h2 className="text-lg font-bold text-slate-900 dark:text-white font-serif">
@@ -164,7 +164,7 @@ export const SpeakingPractice: React.FC<SpeakingPracticeProps> = ({ profile }) =
                   <>
                     <button
                       onClick={startPrepTimer}
-                      className="px-4 py-2 bg-slate-900 dark:bg-teal-600 hover:bg-slate-800 dark:hover:bg-teal-500 text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+                      className="px-4 py-2 bg-teal-700 dark:bg-teal-600 hover:bg-teal-800 dark:hover:bg-teal-500 text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer"
                     >
                       Start 1-Min Prep
                     </button>
@@ -211,7 +211,7 @@ export const SpeakingPractice: React.FC<SpeakingPracticeProps> = ({ profile }) =
                   <li key={idx} className="leading-relaxed">{q}</li>
                 ))}
               </ul>
-              <div className="text-slate-500 dark:text-slate-400 pt-1 text-[11px]">
+              <div className="text-slate-500 dark:text-slate-400 pt-1 text-2xs">
                 Tip: In Part 3, avoid talking about yourself. Speak about society, international trends, and philosophical trade-offs.
               </div>
             </div>

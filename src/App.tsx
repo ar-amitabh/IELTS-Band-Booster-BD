@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { postApi, IS_STATIC_DEMO } from './lib/api';
-import { Header } from './components/Header';
+import { Header, type AppTab } from './components/Header';
 import { OnboardingModal } from './components/OnboardingModal';
 import { TodayMissionView } from './components/TodayMissionView';
 import { RoadmapView } from './components/RoadmapView';
@@ -20,16 +20,21 @@ const LOCAL_STORAGE_KEY_PROFILE = 'ielts_prepmaster_profile_v1';
 const LOCAL_STORAGE_KEY_PLAN = 'ielts_prepmaster_plan_v1';
 const LOCAL_STORAGE_KEY_DAILY_DROP = 'ielts_prepmaster_daily_drop_claimed_v1';
 
-export default function App() {
+export default function App({ openWriting = false }: { openWriting?: boolean }) {
   const { user, syncCurrentDataToCloud, fetchCloudUserData } = useAuth();
   const { getTopWeaknessesForStudyPlan, getCalibratedModuleWeights } = useWeaknessTracker();
-  const [activeTab, setActiveTab] = useState<'today' | 'roadmap' | 'daily' | 'writing' | 'speaking' | 'ai-guide' | 'toolkit' | 'sprint'>('today');
+  const [activeTab, setActiveTab] = useState<AppTab>(openWriting ? 'writing' : 'today');
   const [profile, setProfile] = useState<StudentProfile | null>(null);
   const [plan, setPlan] = useState<StudyPlan | null>(null);
   const [isOnboardingOpen, setIsOnboardingOpen] = useState<boolean>(false);
   const [isDailyDropOpen, setIsDailyDropOpen] = useState<boolean>(false);
   const [isDailyDropClaimed, setIsDailyDropClaimed] = useState<boolean>(false);
   const [loadingPlan, setLoadingPlan] = useState<boolean>(false);
+
+  // A newly opened tab starts at its top.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [activeTab]);
 
   // Restore cloud user data when user logs in if local state is empty
   useEffect(() => {
@@ -139,11 +144,11 @@ export default function App() {
 
       {IS_STATIC_DEMO && (
         <div className="bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200 dark:border-amber-900 text-xs text-amber-950 dark:text-amber-100 text-center px-4 py-2">
-          Live demo: everything works in your browser, but AI feedback is off. Your plans and answers stay on this device.
+          Live demo: everything runs in your browser and stays on this device. AI comments are off unless you add your own key in the Writing Lab.
         </div>
       )}
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main key={activeTab} className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-in">
         {activeTab === 'toolkit' ? (
           <BandToolkit profile={profile} />
         ) : activeTab === 'sprint' ? (
@@ -210,9 +215,9 @@ export default function App() {
           </div>
         ) : (
           /* Welcome State when no plan yet */
-          <div className="max-w-3xl mx-auto py-16 text-center space-y-8 animate-in fade-in">
+          <div className="max-w-3xl mx-auto py-16 text-center space-y-8 animate-in">
             <div className="space-y-4">
-              <div className="text-xs font-mono font-semibold text-teal-700 dark:text-teal-400 uppercase tracking-wider flex items-center justify-center gap-2">
+              <div className="text-xs font-mono font-semibold text-teal-700 dark:text-teal-400 flex items-center justify-center gap-2">
                 <span>Academic & General Training</span>
                 <span aria-hidden="true">·</span>
                 <span>Built around your weakest skill</span>
@@ -254,7 +259,7 @@ export default function App() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
               <button
                 onClick={() => setIsOnboardingOpen(true)}
-                className="w-full sm:w-auto px-8 py-3.5 bg-slate-900 dark:bg-teal-600 hover:bg-slate-800 dark:hover:bg-teal-500 text-white text-xs font-semibold rounded-xl shadow-xs transition-all cursor-pointer active:scale-98"
+                className="w-full sm:w-auto px-8 py-3.5 bg-teal-700 dark:bg-teal-600 hover:bg-teal-800 dark:hover:bg-teal-500 text-white text-xs font-semibold rounded-xl shadow-xs transition-all cursor-pointer"
               >
                 Create My Personalized Mission →
               </button>
@@ -299,7 +304,7 @@ export default function App() {
           <div>
             IELTS Band Booster · Calm & Focused Daily Preparation
           </div>
-          <div className="flex items-center gap-4 text-slate-400 dark:text-slate-500">
+          <div className="flex items-center gap-4 text-slate-500 dark:text-slate-400">
             <span>Free and open source (MIT)</span>
             <span aria-hidden="true">·</span>
             <span>Not affiliated with the IELTS test owners</span>

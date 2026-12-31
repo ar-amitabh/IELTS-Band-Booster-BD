@@ -97,10 +97,10 @@ export const ProgressVisualization: React.FC<ProgressVisualizationProps> = ({
   const blendedReadinessScore = Math.round((overallMilestonePercent * 0.45) + (combinedModulePercent * 0.55));
 
   const getReadinessStatus = (score: number) => {
-    if (score >= 85) return { text: 'Peak Ready 🚀', color: 'text-teal-700 bg-teal-50 border-teal-200 dark:bg-teal-950/40 dark:border-teal-800' };
-    if (score >= 60) return { text: 'Solid Pacing ✨', color: 'text-sky-700 bg-sky-50 border-sky-200 dark:bg-sky-950/40 dark:border-sky-800' };
-    if (score >= 30) return { text: 'Building Up 🌱', color: 'text-teal-700 bg-teal-50 border-teal-200 dark:bg-teal-950/40 dark:border-teal-800' };
-    return { text: 'Foundations Mode 🌿', color: 'text-slate-700 bg-slate-100 border-slate-200 dark:bg-slate-800 dark:border-slate-700' };
+    if (score >= 85) return { text: 'Peak Ready 🚀', color: 'text-teal-700 dark:text-teal-300 bg-teal-50 border-teal-200 dark:bg-teal-950/40 dark:border-teal-800' };
+    if (score >= 60) return { text: 'Solid Pacing ✨', color: 'text-sky-700 dark:text-sky-300 bg-sky-50 border-sky-200 dark:bg-sky-950/40 dark:border-sky-800' };
+    if (score >= 30) return { text: 'Building Up 🌱', color: 'text-teal-700 dark:text-teal-300 bg-teal-50 border-teal-200 dark:bg-teal-950/40 dark:border-teal-800' };
+    return { text: 'Foundations Mode 🌿', color: 'text-slate-700 dark:text-slate-200 bg-slate-100 border-slate-200 dark:bg-slate-800 dark:border-slate-700' };
   };
 
   const statusBadge = getReadinessStatus(blendedReadinessScore);
@@ -134,7 +134,7 @@ export const ProgressVisualization: React.FC<ProgressVisualizationProps> = ({
         {/* Card 1: Blended Readiness Score */}
         <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs flex flex-col justify-between">
           <div>
-            <div className="text-xs font-semibold text-slate-700 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
+            <div className="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
               <span>🎯</span>
               <span>Readiness Score</span>
             </div>
@@ -156,7 +156,7 @@ export const ProgressVisualization: React.FC<ProgressVisualizationProps> = ({
         {/* Card 2: Roadmap Phase Velocity */}
         <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs flex flex-col justify-between">
           <div>
-            <div className="text-xs font-semibold text-slate-700 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
+            <div className="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
               <span>🗺️</span>
               <span>Phase Velocity</span>
             </div>
@@ -178,7 +178,7 @@ export const ProgressVisualization: React.FC<ProgressVisualizationProps> = ({
         {/* Card 3: Module Skills */}
         <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs flex flex-col justify-between">
           <div>
-            <div className="text-xs font-semibold text-slate-700 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
+            <div className="text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
               <span>⚡</span>
               <span>Module Skills</span>
             </div>
@@ -259,7 +259,7 @@ export const ProgressVisualization: React.FC<ProgressVisualizationProps> = ({
                       type="checkbox"
                       checked={isChecked}
                       onChange={() => onToggleModuleMilestone(item.id)}
-                      className="mt-0.5 h-3.5 w-3.5 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                      className="mt-0.5 h-3.5 w-3.5 rounded text-indigo-600 dark:text-indigo-300 focus:ring-indigo-500 cursor-pointer"
                     />
                     <div className="flex-1">
                       <div className="font-semibold text-slate-900 dark:text-white">{item.label}</div>
@@ -324,7 +324,7 @@ export const ProgressVisualization: React.FC<ProgressVisualizationProps> = ({
                       type="checkbox"
                       checked={isChecked}
                       onChange={() => onToggleModuleMilestone(item.id)}
-                      className="mt-0.5 h-3.5 w-3.5 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                      className="mt-0.5 h-3.5 w-3.5 rounded text-emerald-600 dark:text-emerald-300 focus:ring-emerald-500 cursor-pointer"
                     />
                     <div className="flex-1">
                       <div className="font-semibold text-slate-900 dark:text-white">{item.label}</div>
@@ -389,7 +389,7 @@ export const ProgressVisualization: React.FC<ProgressVisualizationProps> = ({
                       type="checkbox"
                       checked={isChecked}
                       onChange={() => onToggleModuleMilestone(item.id)}
-                      className="mt-0.5 h-3.5 w-3.5 rounded text-amber-600 focus:ring-amber-500 cursor-pointer"
+                      className="mt-0.5 h-3.5 w-3.5 rounded text-amber-600 dark:text-amber-300 focus:ring-amber-500 cursor-pointer"
                     />
                     <div className="flex-1">
                       <div className="font-semibold text-slate-900 dark:text-white">{item.label}</div>
@@ -454,7 +454,7 @@ export const ProgressVisualization: React.FC<ProgressVisualizationProps> = ({
                       type="checkbox"
                       checked={isChecked}
                       onChange={() => onToggleModuleMilestone(item.id)}
-                      className="mt-0.5 h-3.5 w-3.5 rounded text-sky-600 focus:ring-sky-500 cursor-pointer"
+                      className="mt-0.5 h-3.5 w-3.5 rounded text-sky-600 dark:text-sky-300 focus:ring-sky-500 cursor-pointer"
                     />
                     <div className="flex-1">
                       <div className="font-semibold text-slate-900 dark:text-white">{item.label}</div>
