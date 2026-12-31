@@ -30,7 +30,7 @@ const FIVE_VOCAB_QUESTIONS: VocabQuestion[] = [
     id: 2,
     word: 'Substantiate',
     pronunciation: '/səbˈstæn.ʃi.eɪt/',
-    contextSentence: 'Candidates who fail to ________ their claims with concrete examples will score Band 5 for Task Response.',
+    contextSentence: 'Candidates who fail to ________ their claims with concrete examples lose marks for Task Response.',
     options: ['elaborate with evidence', 'summarize briefly', 'contradict openly', 'copy verbatim'],
     correctIndex: 0,
     examinerTip: 'Examiners look for empirical evidence. "Substantiate" accurately defines supporting main ideas.',

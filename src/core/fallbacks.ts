@@ -177,8 +177,8 @@ export function ruleBasedPlan(data: any) {
     },
     phases,
     strategicAdvice: [
-      "Task 2 accounts for 66% of your Writing score: never steal time from Task 2 to finish Task 1.",
-      "In Reading, 80% of wrong answers on True/False/Not Given come from confusing 'False' (contradicted) with 'Not Given' (unmentioned).",
+      "Task 2 counts twice as much as Task 1 in your Writing score, so never steal time from Task 2 to finish Task 1.",
+      "In Reading, a common True/False/Not Given mistake is confusing 'False' (contradicted) with 'Not Given' (not mentioned).",
       "For Speaking, fluency and willingness to speak at length trump complex rare words used awkwardly.",
       "Maintain a 1-page 'Mistake Bank' for Listening spelling traps (e.g., double consonants: accommodate, embarrass)."
     ]
@@ -358,29 +358,29 @@ export function ruleBasedWeaknessAnalysis() {
       module: 'Writing',
       trapName: 'Lack of Specific Real-World Evidence & Repetitive Linkers',
       severity: 'critical' as const,
-      estimatedBandPenalty: '-1.0 Band in Task Response & CC',
+      estimatedBandPenalty: 'Affects Task Response and Coherence',
       surgicalFix: 'Replace generalized claims ("everyone knows this is good") with one specific, believable example (never an invented statistic) and substitute "Firstly/Secondly" with referential subordination ("This trend is underscored by...", "Consequently").'
     },
     {
       module: 'Reading',
       trapName: 'Conflating FALSE with NOT GIVEN & Over-Analyzing',
       severity: 'critical' as const,
-      estimatedBandPenalty: '-0.5 to -1.0 Band in Reading',
+      estimatedBandPenalty: 'Affects your Reading score',
       surgicalFix: 'Strict 2-step verification: Only select FALSE if a sentence in the passage directly disproves the premise. If the subject is mentioned but the precise relationship is absent, mark NOT GIVEN without hesitation.'
     },
     {
       module: 'Listening',
       trapName: 'Audio Distractor Traps & Plural "S" Omission',
       severity: 'moderate' as const,
-      estimatedBandPenalty: '-0.5 Band in Listening',
+      estimatedBandPenalty: 'Affects your Listening score',
       surgicalFix: 'Expect speakers to correct themselves, and wait for the final answer before writing. Inspect the sentence syntax before audio plays to confirm if the missing noun requires plural "s".'
     },
     {
       module: 'Speaking',
       trapName: 'Part 2 Time Collapse & Monotone Intonation',
       severity: 'moderate' as const,
-      estimatedBandPenalty: '-0.5 Band in Fluency & Pronunciation',
-      surgicalFix: 'Use the 4-part Timeline Note framework (Background, Narrative Arc, Turning Point, Personal Significance) to ensure continuous speech beyond the 1m45s threshold.'
+      estimatedBandPenalty: 'Affects Fluency and Pronunciation',
+      surgicalFix: 'Use the 4-part Timeline Note framework (Background, Narrative Arc, Turning Point, Personal Significance) to keep talking until the examiner stops you.'
     }
   ];
 
@@ -399,9 +399,9 @@ export function ruleBasedWeaknessAnalysis() {
         title: "Task 2 Single-Idea Deep Expansion Rep",
         module: "Writing",
         durationMinutes: 25,
-        instructions: "Take one prompt. Draft only one body paragraph using the PEEL formula: 1 Point + 2 Explanation sentences + 1 concrete statistical/organizational Example."
+        instructions: "Take one prompt. Draft only one body paragraph using the PEEL formula: 1 Point + 2 Explanation sentences + 1 concrete, believable Example (never an invented statistic)."
       }
     ],
-    examinerInsight: "Examiners read hundreds of papers daily: they do not grade you on how many ideas you have, but on how thoroughly you justify one compelling argument."
+    examinerInsight: "Examiners reward ideas that are well explained and supported, so one point developed fully beats several listed quickly."
   };
 }

@@ -223,7 +223,7 @@ export const TodayMissionView: React.FC<TodayMissionViewProps> = ({
               Today's High-Yield Bottleneck Fix:
             </span>
             <p className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed font-normal">
-              <strong className="text-rose-900 dark:text-rose-200 font-semibold">{mainWeakness}</strong> · Low-yield questions skipped so 100% of your energy targets the exact hurdle capping your band.
+              <strong className="text-rose-900 dark:text-rose-200 font-semibold">{mainWeakness}</strong> · Today's tasks focus on this weak area first.
             </p>
           </div>
         </div>

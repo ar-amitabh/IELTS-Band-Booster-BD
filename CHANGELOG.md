@@ -25,6 +25,7 @@ All notable changes are listed here. Versions follow [semantic versioning](https
 ### Fixed
 - The plan questions, the weakness check and the study timer now have proper dark-mode colours, and pale grey text is darker everywhere.
 - The daily scheduler's reminder card promised push, email and SMS reminders that were never sent and asked for an email or phone number; it is replaced by a pointer to the calendar (.ics) export.
+- Removed tip figures that had no source, such as band gains and losses ("+1.0 Band", "-0.5 Band"), invented percentages ("80% of wrong answers", "90% of the time") and time savings ("Saved 35 min/day"). Useful tips were reworded without the number. Figures with a source stay, for example Task 2 counting twice as much as Task 1. The AI weakness check is also told not to invent band numbers.
 - New students no longer see three sample mistakes in their weakness log as if they had made them; the log starts empty.
 - The weak-area focus card no longer quotes invented statistics, and its button now says what it really does.
 - Review days and the light day before the test were labelled with one skill (for example "Listening"); they now say "All skills".

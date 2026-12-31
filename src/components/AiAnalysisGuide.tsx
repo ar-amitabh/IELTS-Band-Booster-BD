@@ -39,7 +39,7 @@ export const AiAnalysisGuide: React.FC = () => {
 
             <div className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed space-y-2">
               <p>
-                <strong>Why it is the single best fit:</strong> The #1 reason IELTS candidates fail study plans is <em>schedule fragility</em>. Traditional PDF roadmaps assume a robotic 2.5 hours every day. In reality, a student has 45 minutes on Wednesday night, 20 minutes before work, and 4 hours on Sunday.
+                <strong>Why it is the single best fit:</strong> A common reason study plans fail is <em>schedule fragility</em>. Traditional PDF roadmaps assume a robotic 2.5 hours every day. In reality, a student has 45 minutes on Wednesday night, 20 minutes before work, and 4 hours on Sunday.
               </p>
               <p>
                 A static system breaks completely when the schedule slips. An AI-powered scheduler recalculates high-yield, micro-segmented practice sessions into the user's exact available time blocks today (e.g., "I have 45 mins this evening" → prioritize 1 Task 1 timed analysis + 15 min weak vocab drill instead of failing a 3-hour full mock). It acts as an empathetic personal coach that prevents drop-out.
@@ -69,7 +69,7 @@ export const AiAnalysisGuide: React.FC = () => {
                 <strong>Why it is essential:</strong> Reading and Listening have objective answer keys (A, B, C or single-word answers). Writing (Task 1 & Task 2) and Speaking have <em>infinite open-ended permutations</em>.
               </p>
               <p>
-                Self-study students constantly stall at Band 5.5 to 6.0 because they cannot objectively score their own Task Response, Coherence & Cohesion, Lexical Resource, or Grammatical Range. Generative AI (specifically Gemini 3.8 Flash) excels at reading natural essays, pinpointing missing overviews, flagging repetitive cohesive devices, and providing Band 8+ academic rewrites in seconds.
+                Self-study students often find it hard to judge their own Task Response, Coherence & Cohesion, Lexical Resource, or Grammatical Range. Generative AI (specifically Gemini 3.8 Flash) excels at reading natural essays, pinpointing missing overviews, flagging repetitive cohesive devices, and providing Band 8+ academic rewrites in seconds.
               </p>
               <div className="p-3.5 bg-white dark:bg-slate-900 rounded-xl border border-emerald-200 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200">
                 <strong>Core Strength:</strong> Semantic language comprehension, rubric alignment, and customized error correction.
@@ -96,7 +96,7 @@ export const AiAnalysisGuide: React.FC = () => {
                 <strong>Why hybrid architecture is optimal:</strong> Basic timeline division (e.g. Phase 1 Foundations, Phase 2 Drills, Phase 3 Mocks) can be computed mathematically. However, AI adds tremendous value by analyzing the <em>band delta</em> (e.g. jumping from Writing 5.5 to 7.0 requires a completely different tactical strategy than jumping from Reading 6.5 to 7.5).
               </p>
               <p>
-                In our architecture, we combine rigorous algorithmic constraints (minimum 5 days threshold, maximum 120 days) with AI qualitative strategy generation for the best of both worlds: zero hallucination + bespoke pedagogical depth.
+                In our architecture, we combine rigorous algorithmic constraints (minimum 5 days threshold, maximum 120 days) with AI qualitative strategy generation so the fixed limits always hold while the advice stays personal.
               </p>
             </div>
           </div>

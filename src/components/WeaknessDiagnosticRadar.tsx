@@ -38,7 +38,7 @@ const COMMON_IELTS_TRAPS = [
   { id: 'r_p3_time_out', module: 'Reading', label: 'Running out of time on Passage 3 due to slow Passage 1 & 2 pacing' },
   { id: 'l_self_correct', module: 'Listening', label: 'Audio speaker self-correction trap (writing the first number heard)' },
   { id: 'l_spelling_s', module: 'Listening', label: 'Dropping plural "s" endings or misspelling double consonants' },
-  { id: 's_part2_stall', module: 'Speaking', label: 'Stalling at 1m15s in Part 2 long turn without enough content' },
+  { id: 's_part2_stall', module: 'Speaking', label: 'Running out of things to say before the end of the Part 2 long turn' },
   { id: 's_part3_short', module: 'Speaking', label: 'Giving short 1-sentence answers in Part 3 abstract discussions' },
 ];
 
@@ -303,7 +303,7 @@ export const WeaknessDiagnosticRadar: React.FC<WeaknessDiagnosticRadarProps> = (
           {/* Severity Matrix Cards */}
           <div className="space-y-3">
             <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
-              Diagnostic Severity & Band Penalty Matrix:
+              What to fix first:
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

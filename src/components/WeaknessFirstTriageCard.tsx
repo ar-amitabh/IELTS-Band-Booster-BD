@@ -26,7 +26,7 @@ const IELTS_SUB_SKILL_TRIAGE: SubSkillTriageItem[] = [
     whyLowOrHigh: 'Most students aiming for Band 7 already do well here. Practising Section 1 again and again rarely moves your band.',
     defaultStatus: 'eliminated_low_priority',
     examinerInsight: 'Section 1 rarely separates a Band 6 from a Band 8. Keep it as a warm-up and put your hours into the harder sections.',
-    timeImpact: 'Saved 35 min/day',
+    timeImpact: 'Warm-up only',
   },
   {
     id: 'l_sec_3_4',
@@ -35,7 +35,7 @@ const IELTS_SUB_SKILL_TRIAGE: SubSkillTriageItem[] = [
     whyLowOrHigh: 'Speakers correcting themselves, a fast academic pace and multiple-choice distractors are where many students lose marks.',
     defaultStatus: 'critical_bottleneck',
     examinerInsight: 'Section 4 tests prediction and quick recognition of synonyms, which often separates a Band 6.5 from a Band 8.',
-    timeImpact: 'Allocate 80% of Listening Time',
+    timeImpact: 'Most of your Listening time',
   },
   {
     id: 'r_pass_1',
@@ -43,8 +43,8 @@ const IELTS_SUB_SKILL_TRIAGE: SubSkillTriageItem[] = [
     title: 'Reading Passage 1 (Direct Factual Scanning)',
     whyLowOrHigh: 'Direct keyword scanning is easily mastered. Practicing Passage 1 repeatedly gives a false sense of security while ignoring Passage 3.',
     defaultStatus: 'eliminated_low_priority',
-    examinerInsight: 'Students spend 25 minutes on Passage 1 because it feels easy, then panic and rush Passage 3 where complex questions live.',
-    timeImpact: 'Cap at 12 min max',
+    examinerInsight: 'Students often spend too long on Passage 1 because it feels easy, then rush Passage 3, where the harder questions are.',
+    timeImpact: 'Keep it short',
   },
   {
     id: 'r_tfng_headings',
@@ -53,16 +53,16 @@ const IELTS_SUB_SKILL_TRIAGE: SubSkillTriageItem[] = [
     whyLowOrHigh: 'Mixing up FALSE and NOT GIVEN, and choosing headings because a keyword matches, are among the most common reading errors.',
     defaultStatus: 'critical_bottleneck',
     examinerInsight: 'Many questions use words from the passage while the idea itself is contradicted or never stated, so check meaning, not words.',
-    timeImpact: 'Allocate 75% of Reading Time',
+    timeImpact: 'Most of your Reading time',
   },
   {
     id: 'w_templates',
     module: 'Writing',
     title: 'Writing Task 1 & 2 Memorized Template Fillers',
-    whyLowOrHigh: 'Generic memorized phrases ("Nowadays in the modern era...") are immediately spotted and disregarded by examiners, capping TR at Band 5.',
+    whyLowOrHigh: 'Generic memorized phrases ("Nowadays in the modern era...") are easy for examiners to spot and do not show your own language.',
     defaultStatus: 'eliminated_low_priority',
     examinerInsight: 'Memorized templates do not generate points. Examiners score Task Response based on concrete exemplification, not boilerplate prose.',
-    timeImpact: 'Eliminate 100% of Template Drills',
+    timeImpact: 'Drop template drills',
   },
   {
     id: 'w_evidence_cohesion',
@@ -71,7 +71,7 @@ const IELTS_SUB_SKILL_TRIAGE: SubSkillTriageItem[] = [
     whyLowOrHigh: 'Clear examples and a logical chain of cause and effect are what move an essay from Band 6 towards Band 7 and above.',
     defaultStatus: 'critical_bottleneck',
     examinerInsight: 'Band 7+ requires well-supported arguments. One well-elaborated point with an empirical example outscores three superficial lists.',
-    timeImpact: 'Allocate 85% of Writing Time',
+    timeImpact: 'Most of your Writing time',
   },
   {
     id: 's_part_1',
@@ -79,8 +79,8 @@ const IELTS_SUB_SKILL_TRIAGE: SubSkillTriageItem[] = [
     title: 'Speaking Part 1 (Basic Personal Questions)',
     whyLowOrHigh: 'Questions about your hometown or hobbies are familiar warm-ups that examiners use to establish baseline rhythm, rarely driving the final band.',
     defaultStatus: 'eliminated_low_priority',
-    examinerInsight: 'Part 1 establishes baseline confidence, but the examiner decides your band score between 6 and 8 during Part 2 and Part 3.',
-    timeImpact: 'Warm-up only (3 min max)',
+    examinerInsight: 'Part 1 is a short warm-up. Parts 2 and 3 give you more room to show fluency and range, so they deserve more practice.',
+    timeImpact: 'Warm-up only',
   },
   {
     id: 's_part_2_3_fluency',
@@ -89,7 +89,7 @@ const IELTS_SUB_SKILL_TRIAGE: SubSkillTriageItem[] = [
     whyLowOrHigh: 'Running out of things to say in Part 2, or giving one-sentence answers in Part 3, pulls your fluency score down.',
     defaultStatus: 'critical_bottleneck',
     examinerInsight: "Natural linking phrases such as 'That is a good question, I would say...' give you thinking time without long pauses.",
-    timeImpact: 'Allocate 80% of Speaking Time',
+    timeImpact: 'Most of your Speaking time',
   }
 ];
 
@@ -153,7 +153,7 @@ export const WeaknessFirstTriageCard: React.FC<WeaknessFirstTriageCardProps> = (
             <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           </div>
           <div className="text-2xl font-bold font-mono text-emerald-950 dark:text-emerald-200 mt-1">
-            ~4.5 Hours / Wk
+            Less busywork
           </div>
           <p className="text-2xs text-emerald-800/80 dark:text-emerald-300/80 mt-0.5">
             Listening 1-2 & Reading 1 drills skipped so you never burn out on trivial questions.
@@ -166,7 +166,7 @@ export const WeaknessFirstTriageCard: React.FC<WeaknessFirstTriageCardProps> = (
             <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
           </div>
           <div className="text-2xl font-bold font-mono text-rose-950 dark:text-rose-200 mt-1">
-            85% Effort Allocation
+            Most of your time
           </div>
           <p className="text-2xs text-rose-800/80 dark:text-rose-300/80 mt-0.5">
             Concentrated on Section 3-4 distractors, Passage 3 T/F/NG, and Task 2 evidence depth.
@@ -182,7 +182,7 @@ export const WeaknessFirstTriageCard: React.FC<WeaknessFirstTriageCardProps> = (
             Band {profile.currentBands.overall.toFixed(1)} → {profile.targetBands.overall.toFixed(1)}
           </div>
           <p className="text-2xs text-indigo-800/80 dark:text-indigo-300/80 mt-0.5">
-            Eliminating recurring traps creates an immediate score jump without extra study hours.
+            Fixing the mistakes you repeat is often the quickest way to gain marks.
           </p>
         </div>
       </div>

@@ -330,7 +330,7 @@ Return structured JSON:
       "module": "Writing" | "Reading" | "Listening" | "Speaking",
       "trapName": string,
       "severity": "critical" | "moderate" | "minor",
-      "estimatedBandPenalty": string (e.g. "-0.5 to -1.0 Band in Writing TR"),
+      "estimatedBandPenalty": string (which marking criterion this affects, e.g. "Affects Task Response"; never invent a band number),
       "surgicalFix": string (exact counter-measure)
     }
   ],

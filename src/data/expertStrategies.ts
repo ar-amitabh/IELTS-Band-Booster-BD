@@ -13,7 +13,7 @@ export const EXPERT_STRATEGIES: ExpertStrategy[] = [
       band8: 'Overall, fossil fuel consumption exhibited a general downward trajectory over the surveyed period despite initially dominating the mix, whereas renewable energy sources underwent exponential growth to capture the largest market share by the final year.',
       explanation: 'Notice zero numerical data in the Band 8 overview—only holistic macro trends and qualitative comparisons.'
     },
-    bandImpact: '+1.0 Band in Task 1 Task Achievement'
+    bandImpact: 'Helps Task 1 Task Achievement'
   },
   {
     id: 'strat-w2',
@@ -27,7 +27,7 @@ export const EXPERT_STRATEGIES: ExpertStrategy[] = [
       band8: 'The primary merit of remote professional arrangements lies in the substantial reduction of commuter fatigue. By obviating the necessity for daily transit, employees conserve several hours each week, which can subsequently be channeled into recuperative leisure or focused occupational output. For instance, a software developer in Dhaka who no longer spends two hours a day in traffic can use that time to rest or to finish work without interruption, which is likely to improve both wellbeing and output.',
       explanation: 'One central idea (reduction of commuter fatigue) developed thoroughly with an explanation and a specific, believable example. Never invent statistics: examiners reward relevant support, not made-up numbers.'
     },
-    bandImpact: '+1.0 to 1.5 Bands in Task 2 TR & CC'
+    bandImpact: 'Helps Task 2 Task Response and Coherence'
   },
   {
     id: 'strat-r1',
@@ -41,7 +41,7 @@ export const EXPERT_STRATEGIES: ExpertStrategy[] = [
       band8: 'Correct Answer: NOT GIVEN. The text mentions his discovery and date, but says nothing about his financial status or wealth comparison relative to other scientists.',
       explanation: 'Even if Fleming was not wealthy in real life, the passage provides zero information about his wealth, making it strictly NOT GIVEN.'
     },
-    bandImpact: '+3 to 5 Raw Reading Marks (+0.5 Band Jump)'
+    bandImpact: 'Helps True/False/Not Given answers'
   },
   {
     id: 'strat-r2',
@@ -55,7 +55,7 @@ export const EXPERT_STRATEGIES: ExpertStrategy[] = [
       band8: 'Strictly pacing: 17 mins for Passage 1 allows a full 23 minutes to carefully unpack the dense academic argumentation in Passage 3.',
       explanation: 'Every question is worth exactly 1 mark. A difficult question in Passage 3 carries the same mark as an easy one in Passage 1.'
     },
-    bandImpact: 'Helps you reach all 40 questions (+0.5 to 1.0 Band for many students)'
+    bandImpact: 'Helps you reach all 40 questions'
   },
   {
     id: 'strat-l1',
@@ -69,7 +69,7 @@ export const EXPERT_STRATEGIES: ExpertStrategy[] = [
       band8: 'Audio: Student anticipates the distractor, listens past the hesitation, and writes Friday.',
       explanation: 'Distractors like this are a common feature of IELTS Listening, so wait for the final answer before you write.'
     },
-    bandImpact: '+2 to 4 Raw Listening Marks'
+    bandImpact: 'Helps Listening accuracy'
   },
   {
     id: 'strat-s1',
@@ -83,7 +83,7 @@ export const EXPERT_STRATEGIES: ExpertStrategy[] = [
       band8: 'Examiner: "Should governments invest in public parks?"\nCandidate: "Undoubtedly. Allocating municipal funds to green spaces is vital for communal well-being, as urban density often induces chronic stress. In major metropolitan centers like Tokyo or London, public gardens serve as essential cognitive buffers against concrete congestion. Having said that, authorities must strike a judicious equilibrium between recreational land and affordable residential development."',
       explanation: 'Demonstrates complex subordination, topical collocations (communal well-being, cognitive buffer, judicious equilibrium), and balanced perspective.'
     },
-    bandImpact: '+1.0 Band in Speaking Fluency & Coherence'
+    bandImpact: 'Helps Speaking Fluency and Coherence'
   }
 ];
 

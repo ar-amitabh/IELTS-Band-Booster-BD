@@ -26,7 +26,7 @@ export const DAILY_DROPS: DailyDropItem[] = [
     definition: 'To provide evidence to support or prove the truth of an argument.',
     collocation: 'Substantiate an assertion / claim with empirical evidence',
     band8Sentence: 'The candidate failed to substantiate her central thesis with measurable economic indicators, leaving the argument vulnerable to refutation.',
-    examinerSecret: 'Using "substantiate" instead of "prove" or "show" immediately signals Band 8+ Lexical Resource.',
+    examinerSecret: 'Using "substantiate" accurately, instead of "prove" or "show" every time, shows a wider range of academic vocabulary.',
     microDrill: {
       question: 'Which sentence demonstrates the most accurate academic collocation for Writing Task 2?',
       options: [
@@ -48,7 +48,7 @@ export const DAILY_DROPS: DailyDropItem[] = [
     definition: 'To cause an undesirable event or situation to happen suddenly or unexpectedly.',
     collocation: 'Precipitate a socioeconomic crisis / sharp decline',
     band8Sentence: 'Unchecked urban sprawl has precipitated unprecedented strain on municipal sewage and transport infrastructure.',
-    examinerSecret: 'Replace basic cause words ("make", "lead to", "cause") with "precipitate", "engender", or "catalyze" to jump from Band 6 to Band 8 in LR.',
+    examinerSecret: 'Replace basic cause words ("make", "lead to", "cause") with "precipitate", "engender", or "catalyze" when they fit the meaning, to show a wider range of vocabulary.',
     microDrill: {
       question: 'Identify the best Band 8 replacement for "The pandemic caused a financial crisis":',
       options: [
@@ -70,7 +70,7 @@ export const DAILY_DROPS: DailyDropItem[] = [
     definition: 'Incapable of making mistakes or being wrong.',
     collocation: 'An infallible diagnostic tool / methodology',
     band8Sentence: 'Contrary to widespread public perception, biometric identification systems are by no means infallible.',
-    examinerSecret: 'In Reading passages, absolute terms like "infallible", "universal", or "unconditional" are 90% of the time distractors for False or Not Given.',
+    examinerSecret: 'In Reading passages, absolute terms like "infallible", "universal", or "unconditional" are often a sign that the answer is False or Not Given, so check the passage carefully.',
     microDrill: {
       question: 'Passage says: "Solar panels usually operate with high reliability in warm climates." Question asks: "Solar energy is an infallible power source." What is the answer?',
       options: ['TRUE', 'FALSE', 'NOT GIVEN'],
@@ -119,7 +119,7 @@ export const DAILY_DROPS: DailyDropItem[] = [
         'Significant anomalies or turning points'
       ],
       correctIndex: 1,
-      explanation: 'Overviews must strictly summarize qualitative trends. Inserting raw numerical figures in the overview causes an automatic Band 5 cap on Task Achievement.'
+      explanation: 'Overviews must strictly summarize qualitative trends. Keep exact figures for the body paragraphs; the overview should give the main trends.'
     }
   }
 ];
